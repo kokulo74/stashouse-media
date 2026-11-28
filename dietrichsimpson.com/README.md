@@ -22,7 +22,6 @@ All public copy comes from the doc "Website copy — dietrichsimpson.com". It fo
 
 Search the folder for `NEEDS` to find every placeholder. They show up on the page as yellow highlights.
 
-- **Headshot:** replace `assets/img/headshot.svg` (used in the hero and the story section).
 - **Story:** the "Hey, I'm Dietrich" text. The copy doc doesn't include one.
 - **Work images:** Year 15 social, the "What Happens When I Die" series, the Annual Report (once final), and a Genesis Hospital screenshot.
 - **Results:** the Annual Report result (once final) and Genesis Hospital's scope and result. Those case studies don't show a Results section until these are in.
