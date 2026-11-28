@@ -9,23 +9,27 @@ Personal site for Dietrich Simpson. It's plain HTML, CSS and JavaScript with no 
 | `/` | `index.html`: hero, brand logo strip, "What I help with", featured work with filters, "Hey, I'm Dietrich" story, contact |
 | `/work` | `work.html`: all work, with Marketing / Web / Communications filters |
 | `/work/<slug>` | `work/*.html`: full case studies |
-| `/services` | `services.html`: four services and a 3-question quiz (`assets/js/quiz.js`) |
+| `/services` | `services.html`: three services and a 3-question quiz (`assets/js/quiz.js`) |
 | `/contact` | `contact.html`: contact form and LinkedIn |
 
 Motion lives in `assets/js/site.js` and `assets/css/site.css`. It uses gentle fade-ups on scroll, lifts cards on hover, and scrolls the logo strip. When a visitor has reduced motion turned on, all of it switches off. The logo strip then stays still on one line and can be swiped.
 
-## Still needed (`[NEEDS: …]` on the site)
+## Copy
+
+All public copy comes from the doc "Website copy — dietrichsimpson.com". It follows that doc's rules: the site doesn't hint at a job search, and there's no public email or phone number. People reach Dietrich through the contact form or LinkedIn. Held items from the doc are left off the site on purpose: the media-planning card, the sixth work card, the optional church-wide attendance line, and education.
+
+## Still needed
 
 Search the folder for `NEEDS` to find every placeholder. They show up on the page as yellow highlights.
 
-- **Headshot:** replace `assets/img/headshot.svg` (used in the hero and the story section). For a photo, save it as `assets/img/headshot.jpg` and change the two `headshot.svg` references in `index.html`.
-- **Hero:** the one-line intro.
-- **Services:** a short description for each of the four services, on the home page, on the services page and in the quiz results (`assets/js/quiz.js`).
-- **Featured work / case studies:** title, summary, images, client, role, year, services, overview, challenge, what you did, results. There are three placeholder case studies, one per category. To add or rename them, edit the cards in `index.html` and `work.html` and add a page under `work/`. A card's `data-category` (`marketing`, `web` or `communications`) controls which filter shows it.
-- **Story:** the "Hey, I'm Dietrich" paragraphs.
-- **Contact:** the invite text, your email address, and the page intros for Work, Services and Contact.
+- **Headshot:** replace `assets/img/headshot.svg` (used in the hero and the story section).
+- **Story:** the "Hey, I'm Dietrich" text. The copy doc doesn't include one.
+- **Work images:** Year 15 social, the "What Happens When I Die" series, the Annual Report (once final), and a Genesis Hospital screenshot.
+- **Results:** the Annual Report result (once final) and Genesis Hospital's scope and result. Those case studies don't show a Results section until these are in.
 - **Logos:** ABC and Yext show as grey text names until official logo SVGs are added. NBC, iHeart, Ford and Bank of America use single-color marks from Simple Icons.
-- **Contact form:** add your email to `data-email=""` on `#contact-form` in `contact.html`. The form then opens the visitor's email app with the message filled in. Until then it points visitors to LinkedIn.
+- **Contact form endpoint:** create a form on a service like Formspree and put its URL in `data-endpoint=""` on `#contact-form` in `contact.html`. Until then, the form asks visitors to reach out on LinkedIn.
+
+Pages are plain HTML. Edit them directly. Work cards and case studies live in `index.html`, `work.html` and `work/*.html`. A card's `data-category` (`marketing`, `web` or `communications`) controls which filter shows it.
 
 ## Deploy on Vercel
 

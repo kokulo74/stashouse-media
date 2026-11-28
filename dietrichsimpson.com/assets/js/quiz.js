@@ -2,39 +2,39 @@
   var root = document.querySelector('[data-quiz]');
   if (!root) return;
 
+  // Results use the service copy from the website copy doc.
   var SERVICES = {
-    leadership: { title: 'Marketing leadership', tint: 'lavender' },
-    comms: { title: 'Communications', tint: 'mint' },
-    web: { title: 'Web development', tint: 'sky' },
-    consulting: { title: 'Consulting', tint: 'peach' }
+    brand: { title: 'Brand & campaign strategy', tint: 'lavender', desc: 'Campaign planning, messaging, and media for organizations that need a clear message and a plan to get it in front of the right people.' },
+    web: { title: 'Website build/rebuild', tint: 'sky', desc: 'Websites that are clear, maintained, and usable on desktop and mobile \u2014 from a new build to a rebuild of what you have.' },
+    systems: { title: 'Communications systems', tint: 'mint', desc: 'Email, SMS, web, and app working as one system, so the message stays consistent and the tools stay in order.' }
   };
 
   var QUESTIONS = [
     {
       q: 'What brings you here?',
       options: [
-        { label: 'I’m hiring a marketing or communications leader', score: { leadership: 2, comms: 1 } },
-        { label: 'I need a website built or rebuilt', score: { web: 2 } },
-        { label: 'I need help telling our story', score: { comms: 2 } },
-        { label: 'I want an outside view on our strategy', score: { consulting: 2 } }
-      ]
-    },
-    {
-      q: 'What would success look like?',
-      options: [
-        { label: 'Someone to own marketing and lead the team', score: { leadership: 2 } },
-        { label: 'A site that’s live, fast and easy to update', score: { web: 2 } },
-        { label: 'Clear messaging people remember', score: { comms: 2 } },
-        { label: 'A clear plan we can act on', score: { consulting: 2 } }
-      ]
-    },
-    {
-      q: 'How would you like to work together?',
-      options: [
-        { label: 'A full-time role', score: { leadership: 2, comms: 1 } },
-        { label: 'A defined project', score: { web: 1, comms: 1 } },
-        { label: 'Ongoing advice or a retainer', score: { consulting: 2 } },
+        { label: 'We need a clearer message or a campaign plan', score: { brand: 2 } },
+        { label: 'We need a website built or rebuilt', score: { web: 2 } },
+        { label: 'Our email, SMS, web, and app feel disconnected', score: { systems: 2 } },
         { label: 'Not sure yet', score: {} }
+      ]
+    },
+    {
+      q: 'What would help most?',
+      options: [
+        { label: 'A plan to reach the right people', score: { brand: 2 } },
+        { label: 'A site that works on desktop and mobile', score: { web: 2 } },
+        { label: 'One consistent voice across every channel', score: { systems: 2 } },
+        { label: 'Media targeting, rates, and measurement', score: { brand: 1 } }
+      ]
+    },
+    {
+      q: 'Which of these are you working with?',
+      options: [
+        { label: 'Broadcast, radio, or social media', score: { brand: 1 } },
+        { label: 'WordPress or Elementor', score: { web: 1 } },
+        { label: 'Email and SMS tools like Mailchimp or Clearstream', score: { systems: 1 } },
+        { label: 'None of these yet', score: {} }
       ]
     }
   ];
@@ -44,7 +44,7 @@
   var scores, index;
 
   function reset() {
-    scores = { leadership: 0, comms: 0, web: 0, consulting: 0 };
+    scores = { brand: 0, web: 0, systems: 0 };
     index = 0;
     render();
   }
@@ -87,20 +87,22 @@
   }
 
   function result() {
-    var best = 'leadership';
+    var best = 'brand';
     Object.keys(scores).forEach(function (k) { if (scores[k] > scores[best]) best = k; });
     var s = SERVICES[best];
     var wrap = document.createElement('div');
     wrap.className = 'quiz-step active quiz-result';
     wrap.innerHTML =
       '<span class="tag tint-' + s.tint + '">Your best fit</span>' +
-      '<h3 tabindex="-1">' + s.title + '</h3>' +
-      '<p><span class="needs">[NEEDS: short description of ' + s.title.toLowerCase() + ']</span></p>' +
+      '<h3 tabindex="-1"></h3>' +
+      '<p class="desc"></p>' +
       '<div class="quiz-actions">' +
         '<a class="btn" href="/contact?topic=' + encodeURIComponent(s.title) + '">Get in touch <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
         '<a class="btn btn-ghost" href="#' + best + '">Read about it</a>' +
       '</div>' +
       '<p style="margin-top:18px"><button type="button" class="link-btn">Start over</button></p>';
+    wrap.querySelector('h3').textContent = s.title;
+    wrap.querySelector('.desc').textContent = s.desc;
     wrap.querySelector('.link-btn').addEventListener('click', reset);
     steps.appendChild(wrap);
     wrap.querySelector('h3').focus({ preventScroll: true });

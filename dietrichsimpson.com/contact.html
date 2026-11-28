@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | Dietrich Simpson</title>
-<meta name="description" content="Get in touch with Dietrich Simpson about a Director of Marketing and Communications role, web development or consulting.">
+<meta name="description" content="Tell me what you are working on. I will write back.">
 <link rel="canonical" href="https://dietrichsimpson.com/contact">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contact | Dietrich Simpson">
-<meta property="og:description" content="Get in touch with Dietrich Simpson about a Director of Marketing and Communications role, web development or consulting.">
+<meta property="og:description" content="Tell me what you are working on. I will write back.">
 <meta property="og:url" content="https://dietrichsimpson.com/contact">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
     <ul class="nav-links" id="nav-links">
       <li><a href="/work">Work</a></li>
       <li><a href="/services">Services</a></li>
-      <li><a href="/#about">About</a></li>
+      <li><a href="/contact" aria-current="page">Contact</a></li>
       <li><a class="btn" href="/contact">Get in touch</a></li>
     </ul>
   </div>
@@ -34,34 +34,26 @@
 <main id="main">
 <section class="page-head">
   <div class="container">
-    <span class="eyebrow reveal">Contact</span>
-    <h1 class="reveal" style="--d:.05s">Get in touch</h1>
-    <p class="lede reveal" style="--d:.1s"><span class="needs">[NEEDS: one-line intro for the contact page]</span></p>
+    <span class="eyebrow reveal">Start a conversation</span>
+    <h1 class="reveal" style="--d:.05s">Contact</h1>
+    <p class="lede reveal" style="--d:.1s">Tell me what you are working on. I will write back.</p>
   </div>
 </section>
 <section class="section" style="padding-top:16px">
   <div class="container contact-grid">
-    <form class="card form reveal" id="contact-form" data-email="" novalidate>
-      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="f-topic">What&rsquo;s this about?</label>
-        <select id="f-topic" name="topic">
-          <option>Marketing leadership</option>
-          <option>Communications</option>
-          <option>Web development</option>
-          <option>Consulting</option>
-          <option>Something else</option>
-        </select>
-      </div>
-      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
-      <div><button class="btn" type="submit">Send <span class="arrow" aria-hidden="true">&rarr;</span></button></div>
+    <form class="card form reveal" id="contact-form" data-endpoint="" novalidate>
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="What are you working on?" required></textarea></div>
+      <input type="hidden" name="service" value="">
+      <div><button class="btn" type="submit">Send message <span class="arrow" aria-hidden="true">&rarr;</span></button></div>
       <p class="form-status" role="status"></p>
     </form>
     <aside class="card reveal" style="--d:.08s">
-      <h3 style="margin-top:0">Other ways to reach me</h3>
-      <p><strong style="color:var(--ink)">Email</strong><br><span class="needs">[NEEDS: email address]</span></p>
-      <p><strong style="color:var(--ink)">LinkedIn</strong><br><a href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">linkedin.com/in/dietrich-simpson-317a29451</a></p>
-      <p style="margin:0"><strong style="color:var(--ink)">Based in</strong><br>Pataskala, Ohio (Columbus area)</p>
+      <span class="eyebrow">LinkedIn</span>
+      <p><a class="social" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></p>
+      <span class="eyebrow" style="margin-top:10px">Location</span>
+      <p style="margin:0">Columbus, OH &middot; Remote</p>
     </aside>
   </div>
 </section>
@@ -69,10 +61,7 @@
 </main>
 <footer class="site-footer">
   <div class="container footer-row">
-    <div>
-      <p style="margin:0 0 4px;font-weight:700;color:var(--ink)">Dietrich Simpson</p>
-      <p class="small">Pataskala, Ohio &middot; Columbus area</p>
-    </div>
+    <p class="small">&copy; <span data-year>2026</span> Dietrich Simpson &middot; Columbus, OH</p>
     <ul class="footer-links">
       <li><a href="/work">Work</a></li>
       <li><a href="/services">Services</a></li>
@@ -80,7 +69,6 @@
     </ul>
     <a class="social" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
   </div>
-  <div class="container"><p class="small" style="margin-top:24px">&copy; <span data-year>2026</span> Dietrich Simpson</p></div>
 </footer>
 <script src="/assets/js/site.js" defer></script>
 </body>

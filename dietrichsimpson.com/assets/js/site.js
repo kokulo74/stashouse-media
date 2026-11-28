@@ -65,27 +65,37 @@
   // Year
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  // Contact form: opens the visitor's email app addressed to Dietrich.
-  // Set data-email on the form once the address is confirmed.
+  // Contact form: posts to a form service (e.g. Formspree) so no email
+  // address appears on the site. Set data-endpoint on #contact-form.
   var form = document.getElementById('contact-form');
   if (form) {
     var status = form.querySelector('.form-status');
-    var params = new URLSearchParams(window.location.search);
-    var topic = params.get('topic');
-    if (topic && form.elements.topic) form.elements.topic.value = topic;
+    var service = new URLSearchParams(window.location.search).get('service');
+    if (service && form.elements.service) {
+      form.elements.service.value = service;
+      if (!form.elements.message.value) form.elements.message.value = 'About: ' + service + '\n\n';
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      var to = form.getAttribute('data-email');
-      var name = form.elements.name.value.trim();
-      var subject = 'Website enquiry: ' + form.elements.topic.value + ' (' + name + ')';
-      var body = form.elements.message.value.trim() + '\n\n' + name + '\n' + form.elements.email.value.trim();
-      if (!to) {
-        status.textContent = 'The contact email isn’t set up yet. Please reach out on LinkedIn for now.';
+      var endpoint = form.getAttribute('data-endpoint');
+      if (!endpoint) {
+        status.textContent = 'The form isn\u2019t connected yet. Please reach out on LinkedIn for now.';
         return;
       }
-      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      status.textContent = 'Opening your email app…';
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      status.textContent = 'Sending\u2026';
+      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          form.reset();
+          status.textContent = 'Thanks. Your message was sent.';
+        })
+        .catch(function () {
+          status.textContent = 'Something went wrong. Please try again, or reach out on LinkedIn.';
+        })
+        .then(function () { btn.disabled = false; });
     });
   }
 })();
