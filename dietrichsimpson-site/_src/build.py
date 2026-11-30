@@ -24,6 +24,17 @@ def ext(href, label, cls=""):
     return f'<a{c} href="{E(href)}" target="_blank" rel="noopener">{E(label)}</a>'
 
 
+def picture(name, alt, cls="", w=None, h=None, lazy=True):
+    """<picture> with a WebP source when assets/img/<name>.webp exists, JPG fallback."""
+    base = os.path.splitext(name)[0]
+    webp = os.path.exists(os.path.join(ROOT, "assets", "img", base + ".webp"))
+    src = f'<source srcset="/assets/img/{E(base)}.webp" type="image/webp">' if webp else ""
+    size = f' width="{w}" height="{h}"' if w else ""
+    c = f' class="{cls}"' if cls else ""
+    load = ' loading="lazy"' if lazy else ""
+    return f'<picture>{src}<img{c} src="/assets/img/{E(name)}" alt="{E(alt)}"{size}{load} decoding="async"></picture>'
+
+
 def has_image(w):
     return bool(w.get("image")) and os.path.exists(os.path.join(ROOT, "assets", "img", w["image"]))
 
@@ -31,8 +42,7 @@ def has_image(w):
 def cover(w, size=""):
     """Project screenshot if present in assets/img, else a typographic cover (as the doc specifies for covers)."""
     if has_image(w):
-        return (f'<div class="cover cover--img {size}"><img src="/assets/img/{E(w["image"])}" '
-                f'alt="{E(w["image_alt"])}" loading="lazy" decoding="async"></div>')
+        return f'<div class="cover cover--img {size}">{picture(w["image"], w["image_alt"])}</div>'
     return (f'<div class="cover cover--type {size}" role="img" aria-label="{E(w["title"])}">'
             f'<span class="cover__top">{E(w["cover_top"])}</span>'
             f'<span class="cover__title">{E(w["title"])}</span>'
@@ -190,7 +200,7 @@ def home():
   <div class="wrap">
     <p class="hero__hi">Hello, I’m Dietrich Simpson</p>
     <h1 class="hero__h" aria-label="Marketing Director.">
-      <span class="hero__l1"><span>Marketing</span><img class="badge" src="/assets/img/headshot.jpg" alt="" width="360" height="360"></span>
+      <span class="hero__l1"><span>Marketing</span>{picture("headshot.jpg", "", "badge", 1200, 1200, lazy=False)}</span>
       <span class="hero__l2"><span class="outline">Director</span><span class="dot">.</span></span>
     </h1>
     <div class="hero__foot">
@@ -204,7 +214,7 @@ def home():
   <div class="wrap">
     <div class="about__grid">
       <div class="about__img">
-        <img src="/assets/img/headshot-dark.jpg" alt="Dietrich Simpson" width="1000" height="1000" loading="lazy" decoding="async">
+        {picture("headshot-dark.jpg", "Dietrich Simpson", "", 1200, 1200)}
         <a class="orb orb--sm" href="{E(C.LINKEDIN)}" target="_blank" rel="noopener"><span class="orb__ring" aria-hidden="true"></span><span class="orb__txt">{ARROW} LinkedIn</span></a>
       </div>
       <div class="about__txt">

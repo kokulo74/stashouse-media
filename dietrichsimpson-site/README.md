@@ -36,17 +36,9 @@ The script rewrites every `.html` page, `sitemap.xml` and `assets/img/contours.s
 
 ## Project images
 
-The document lists a screenshot for nine projects, but those image files weren't included. Until they are added, each project shows a typographic cover built from its own tag line. To use the real images, put them in `assets/img/` with these names and run the build again. The build picks them up automatically and uses the alt text from the document.
+All nine project screenshots are in `assets/img/` as `work-<name>.jpg` with a matching `.webp`. Pages serve the WebP and fall back to the JPG. The three projects the document gives a typographic cover (Year 15 social, "What Happens When I Die", Year 15 Annual Report) keep that cover.
 
-```
-work-driving-the-american-dream.jpg   work-provision-conference.jpg
-work-rock-city-church.jpg             work-faith-life-now-tv.jpg
-work-christmas-tv-toys-for-tots.jpg   work-faith-life-connect.jpg
-work-stashouse-originals.jpg          work-genesis-healthcare.jpg
-work-sixonefor-designs.jpg
-```
-
-A 16:10 ratio at about 1600 × 1000 works best.
+To replace an image, overwrite both files with the same name and run `python3 _src/build.py`. If a project has no image file, the build falls back to a typographic cover made from its tag line.
 
 ## Wiring the contact form
 
