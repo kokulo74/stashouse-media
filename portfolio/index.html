@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dietrich Simpson</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Dietrich Simpson is a Director of Marketing &amp; Communications leading multi-campus campaigns, broadcast media, and custom web products out of Columbus, Ohio. Available for select consulting projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Bungee&family=Bungee+Outline&family=VT323&display=swap">
+<style>
+/* Layout concept: a late-night cable broadcast. Header = station bug, hero = CRT on the air,
+   work = a shelf of VHS tapes, videos = a TV you flip channels on, footer = sign-off test pattern. */
+:root {
+  --tube: #0e0c16;        /* page ground: dark CRT glass */
+  --tube-2: #17142a;      /* raised panels */
+  --tube-3: #221d3b;      /* borders, wells */
+  --phosphor: #f2ecdf;    /* main text, warm white phosphor */
+  --dim: #a59fb8;         /* secondary text */
+  --signal: #ffd400;      /* broadcast yellow (his portrait ring) */
+  --magenta: #ff3d8b;     /* color-bar magenta */
+  --cyan: #38e1ff;        /* color-bar cyan */
+  --orange: #ff7a1a;
+  --green: #3ff0a1;
+  --label: #efe6cf;       /* VHS paper label */
+  --ink: #15121f;         /* text on label / yellow */
+  --display: "Bungee", "Impact", "Arial Black", sans-serif;
+  --outline: "Bungee Outline", "Bungee", "Impact", sans-serif;
+  --osd: "VT323", "Courier New", monospace;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--tube); color: var(--phosphor);
+  font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--tube); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--signal); color: var(--ink); padding: 8px 12px; z-index: 100; }
+.skip:focus { left: 16px; }
+
+/* CRT atmosphere over everything */
+.scan { pointer-events: none; position: fixed; inset: 0; z-index: 90;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.18) 2px 3px);
+  mix-blend-mode: multiply; }
+.scan::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45) 100%); }
+.roll { pointer-events: none; position: fixed; left: 0; right: 0; height: 120px; z-index: 91; top: -140px;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,.035), transparent);
+  animation: roll 7s linear infinite; }
+@keyframes roll { to { transform: translateY(calc(100vh + 280px)); } }
+
+/* ---------- Header / station bug ---------- */
+header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(14,12,22,.86);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--tube-3); }
+.bar .wrap { display: flex; align-items: center; gap: 20px; padding-block: 12px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 400 18px/1 var(--display); letter-spacing: .02em; white-space: nowrap; }
+.rec { width: 11px; height: 11px; border-radius: 50%; background: var(--magenta); box-shadow: 0 0 10px var(--magenta); animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.bar nav { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+.bar nav a { text-decoration: none; font: 400 22px/1 var(--osd); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.bar nav a:hover { color: var(--signal); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none;
+  background: var(--signal); color: var(--ink); font: 700 15px/1 var(--body); letter-spacing: .02em;
+  padding: 13px 18px; border-radius: 999px; box-shadow: 4px 4px 0 var(--magenta); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--magenta); }
+.btn.ghost { background: transparent; color: var(--phosphor); box-shadow: inset 0 0 0 2px var(--phosphor); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 2px var(--signal); color: var(--signal); transform: none; }
+.bar .btn { padding: 10px 16px; font-size: 14px; }
+@media (max-width: 680px) { .bar nav a:not(.btn) { display: none; } .logo { font-size: 15px; } }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(40px, 7vw, 90px) 40px; position: relative; }
+.osd-row { display: flex; justify-content: space-between; gap: 12px; font: 400 clamp(20px, 2.4vw, 28px)/1 var(--osd);
+  color: var(--green); text-shadow: 0 0 8px rgba(63,240,161,.55); letter-spacing: .05em; margin-bottom: 28px; flex-wrap: wrap; }
+.osd-row .play::before { content: "▶ "; }
+.hello { font: 500 clamp(18px, 2vw, 22px)/1.3 var(--body); color: var(--dim); margin: 0 0 14px; }
+.hello b { color: var(--phosphor); }
+h1.headline { margin: 0; font: 400 clamp(44px, 10.5vw, 148px)/.92 var(--display); letter-spacing: -.01em; text-transform: uppercase; }
+h1.headline .l1 { display: flex; align-items: center; gap: .18em; flex-wrap: wrap; }
+h1.headline .l2 { display: block; font-family: var(--outline); color: var(--phosphor); }
+h1.headline .dot { color: var(--signal); font-family: var(--display); }
+.portrait { width: .95em; height: .95em; border-radius: 22%; overflow: hidden; position: relative; flex: none;
+  border: .045em solid var(--tube-3); box-shadow: 0 0 0 .03em var(--signal), 0 0 40px rgba(255,212,0,.25);
+  background: #111; transform: rotate(-4deg); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.08); animation: poweron 1.1s cubic-bezier(.2,.8,.2,1) both .2s; }
+.portrait::after { content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.25) 2px 3px), radial-gradient(circle at 30% 25%, rgba(255,255,255,.18), transparent 50%); }
+@keyframes poweron { 0% { transform: scale(1, .006); filter: brightness(6); } 45% { transform: scale(1, .006); filter: brightness(6);} 70% { transform: scale(1, 1.02); filter: brightness(1.6);} 100% { transform: none; filter: contrast(1.08); } }
+.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; margin-top: 36px; }
+.hero-foot p { margin: 0; max-width: 54ch; font-size: clamp(17px, 1.6vw, 20px); color: var(--phosphor); }
+.hero-foot p em { font-style: normal; color: var(--signal); }
+.orb { position: relative; width: 148px; height: 148px; flex: none; display: grid; place-items: center; text-decoration: none; }
+.orb svg { position: absolute; inset: 0; animation: spin 14s linear infinite; }
+.orb svg text { font: 400 12.5px var(--display); fill: var(--phosphor); letter-spacing: 2.5px; }
+.orb span { width: 78px; height: 78px; border-radius: 50%; background: var(--signal); color: var(--ink); display: grid; place-items: center;
+  font: 400 30px/1 var(--display); transition: transform .2s; }
+.orb:hover span { transform: rotate(45deg) scale(1.06); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 640px) { .hero-foot { grid-template-columns: 1fr; } }
+
+/* ---------- Lower-third news crawl ---------- */
+.crawl { display: flex; align-items: stretch; border-block: 2px solid var(--signal); background: var(--tube-2); overflow: hidden; }
+.crawl .tag { flex: none; background: var(--signal); color: var(--ink); font: 400 15px/1 var(--display); padding: 14px 16px; display: flex; align-items: center; gap: 8px; z-index: 1; }
+.crawl .track { display: flex; width: max-content; animation: crawl 40s linear infinite; }
+.crawl:hover .track { animation-play-state: paused; }
+.crawl .item { white-space: nowrap; font: 400 24px/1 var(--osd); letter-spacing: .04em; padding: 14px 26px; display: flex; align-items: center; gap: 26px; }
+.crawl .item::after { content: "◆"; color: var(--magenta); font-size: 14px; }
+.crawl .item b { color: var(--signal); font-weight: 400; }
+@keyframes crawl { to { transform: translateX(-50%); } }
+
+/* ---------- Section scaffolding ---------- */
+section.block { padding-block: clamp(64px, 9vw, 120px); position: relative; overflow-x: clip; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font: 400 20px/1 var(--osd); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--cyan); border: 1px solid var(--cyan); border-radius: 999px; padding: 6px 14px 5px; }
+.pill::before { content: ""; width: 7px; height: 7px; background: var(--cyan); border-radius: 50%; box-shadow: 0 0 8px var(--cyan); }
+h2 { font: 400 clamp(34px, 6vw, 76px)/.98 var(--display); margin: 18px 0 0; text-transform: uppercase; text-wrap: balance; }
+h2 .o { font-family: var(--outline); }
+h2 .y { color: var(--signal); }
+.water { position: absolute; right: -2vw; top: 30px; font: 400 clamp(90px, 18vw, 260px)/1 var(--outline); color: var(--tube-3); opacity: .55;
+  pointer-events: none; user-select: none; white-space: nowrap; z-index: 0; }
+.block > .wrap { position: relative; z-index: 1; }
+.lede { max-width: 60ch; color: var(--dim); font-size: 18px; margin: 18px 0 0; }
+
+/* ---------- About ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.about .frame { position: relative; aspect-ratio: 1; max-width: 460px; width: 100%; }
+.about .frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; filter: grayscale(1) contrast(1.1); box-shadow: 0 0 0 6px var(--tube), 0 0 0 9px var(--signal); }
+.about .frame .sticker { position: absolute; right: 2%; bottom: 6%; width: 112px; height: 112px; border-radius: 50%;
+  background: var(--magenta); color: var(--phosphor); display: grid; place-items: center; text-align: center; text-decoration: none;
+  font: 400 15px/1.1 var(--display); transform: rotate(-12deg); box-shadow: 4px 4px 0 var(--ink); transition: transform .2s; }
+.about .frame .sticker:hover { transform: rotate(0) scale(1.06); }
+.about p.big { font: 500 clamp(22px, 2.6vw, 32px)/1.35 var(--body); margin: 20px 0 0; text-wrap: pretty; }
+.about p.big b { color: var(--signal); font-weight: 700; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about .frame { max-width: 320px; } }
+
+/* ---------- Stat scoreboards ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 56px; }
+.stat { text-decoration: none; background: #07060c; border: 2px solid var(--tube-3); border-radius: 14px; padding: 22px 22px 18px; position: relative; overflow: hidden; transition: border-color .2s, transform .2s; }
+.stat:hover { border-color: var(--signal); transform: translateY(-4px); }
+.stat .lbl { font: 400 20px/1 var(--osd); letter-spacing: .08em; color: var(--dim); text-transform: uppercase; }
+.stat .val { font: 400 clamp(44px, 5.4vw, 68px)/1 var(--osd); color: var(--signal); text-shadow: 0 0 18px rgba(255,212,0,.55); margin: 14px 0 8px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.stat .note { font-size: 15px; color: var(--phosphor); }
+.stat .go { position: absolute; top: 18px; right: 18px; font: 400 20px var(--osd); color: var(--cyan); }
+@media (max-width: 760px) { .stats { grid-template-columns: 1fr; } }
+
+/* ---------- The TV / channels ---------- */
+.tvzone { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; margin-top: 48px; align-items: start; }
+.tv { background: linear-gradient(160deg, #3a2f25, #1d1712); border-radius: 30px; padding: clamp(14px, 2.4vw, 26px); box-shadow: inset 0 2px 0 rgba(255,255,255,.08), 0 30px 60px rgba(0,0,0,.5); position: relative; }
+.tv::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -14px; height: 14px; background: #120e0b; border-radius: 0 0 12px 12px; }
+.screen { position: relative; aspect-ratio: 4 / 3; border-radius: 34px / 28px; overflow: hidden; background: #000; box-shadow: inset 0 0 60px rgba(0,0,0,.9); }
+.screen .chan { position: absolute; inset: 0; padding: clamp(16px, 4vw, 40px); display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+  background: var(--bg, #111); }
+.screen .chan .num { position: absolute; top: clamp(12px, 3vw, 28px); right: clamp(16px, 3.5vw, 34px); font: 400 clamp(30px, 5vw, 58px)/1 var(--osd); color: var(--green); text-shadow: 0 0 10px var(--green); }
+.screen .chan .call { position: absolute; top: clamp(14px, 3vw, 30px); left: clamp(16px, 3.5vw, 34px); font: 400 clamp(14px, 1.6vw, 18px)/1 var(--display); background: var(--phosphor); color: var(--ink); padding: 6px 9px; border-radius: 4px; }
+.screen .chan > .kicker, .screen .chan > .ttl, .screen .chan > .sub, .screen .chan > .acts { position: relative; z-index: 2; }
+@media (max-width: 600px) { .screen { aspect-ratio: auto; height: 440px; } .chan .ticker { top: 30%; } .screen .bars { height: 30%; } }
+.screen .chan .kicker { font: 400 clamp(18px, 2.2vw, 26px)/1 var(--osd); letter-spacing: .08em; color: var(--signal); text-transform: uppercase; }
+.screen .chan .ttl { font: 400 clamp(24px, 4.2vw, 52px)/.98 var(--display); text-transform: uppercase; max-width: 16ch; text-wrap: balance; text-shadow: 3px 3px 0 rgba(0,0,0,.5); }
+.screen .chan .sub { max-width: 46ch; font-size: clamp(13px, 1.4vw, 16px); color: rgba(242,236,223,.88); line-height: 1.45; }
+.screen .chan .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.screen .chan .btn { padding: 11px 16px; font-size: 14px; }
+.screen .bars { position: absolute; inset: 0 0 auto 0; height: 38%; display: grid; grid-template-columns: repeat(7, 1fr); opacity: .9; }
+.screen .bars i:nth-child(1){background:#c0c0c0}.screen .bars i:nth-child(2){background:#c0c000}.screen .bars i:nth-child(3){background:#00c0c0}.screen .bars i:nth-child(4){background:#00c000}.screen .bars i:nth-child(5){background:#c000c0}.screen .bars i:nth-child(6){background:#c00000}.screen .bars i:nth-child(7){background:#0000c0}
+.screen .bars + .fade { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 20%, var(--bg) 52%); }
+.screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; z-index: 3; }
+.screen canvas.static { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; opacity: 0; pointer-events: none; transition: opacity .12s; image-rendering: pixelated; }
+.screen.switching canvas.static { opacity: 1; }
+.screen .glass { position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.22) 2px 3px), radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.12), transparent 45%), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.55) 100%); }
+.chan .ticker { position: absolute; left: 0; right: 0; top: 40%; overflow: hidden; font: 400 clamp(16px, 2vw, 22px)/1 var(--osd); color: var(--ink); background: var(--signal); padding: 6px 0; }
+.chan .ticker span { display: inline-block; white-space: nowrap; animation: crawl 14s linear infinite; }
+.knobs { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding: 0 6px; gap: 12px; }
+.knobs .brand { font: 400 13px/1 var(--display); color: #a88d6a; letter-spacing: .2em; }
+.knobs .dial { display: flex; gap: 10px; }
+.knobs button { width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; background: radial-gradient(circle at 35% 30%, #6a5a48, #2a2119); color: var(--label); font: 400 18px var(--osd); box-shadow: 0 3px 0 #0b0806; }
+.knobs button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b0806; }
+.guide { background: var(--tube-2); border: 1px solid var(--tube-3); border-radius: 16px; overflow: hidden; }
+.guide h3 { margin: 0; padding: 14px 16px; font: 400 15px/1 var(--display); background: var(--cyan); color: var(--ink); letter-spacing: .04em; }
+.guide ol { list-style: none; margin: 0; padding: 0; }
+.guide li button { width: 100%; text-align: left; display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 12px; align-items: center; cursor: pointer;
+  background: transparent; color: var(--phosphor); border: 0; border-top: 1px solid var(--tube-3); padding: 12px 16px; font: inherit; }
+.guide li button:hover { background: var(--tube-3); }
+.guide li button[aria-pressed="true"] { background: var(--tube-3); box-shadow: inset 4px 0 0 var(--signal); }
+.guide .ch { font: 400 26px/1 var(--osd); color: var(--green); }
+.guide .gt { font-weight: 700; font-size: 15px; line-height: 1.25; display: block; }
+.guide .gs { font-size: 13px; color: var(--dim); display: block; }
+@media (max-width: 900px) { .tvzone { grid-template-columns: 1fr; } }
+
+/* ---------- VHS shelf ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.filters button { cursor: pointer; border: 2px solid var(--tube-3); background: transparent; color: var(--phosphor); font: 400 20px/1 var(--osd); letter-spacing: .06em; padding: 8px 16px 7px; border-radius: 6px; text-transform: uppercase; }
+.filters button[aria-pressed="true"] { background: var(--signal); color: var(--ink); border-color: var(--signal); }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px 20px; margin-top: 30px; }
+.tape { all: unset; cursor: pointer; display: block; position: relative; border-radius: 10px; background: #0a090f; border: 2px solid #26213a;
+  padding: 12px; transition: transform .25s cubic-bezier(.2,.9,.3,1.3), box-shadow .25s; box-shadow: 0 6px 0 #05040a; }
+.tape:hover, .tape:focus-visible { transform: translateY(-8px) rotate(-1.2deg); box-shadow: 0 16px 0 #05040a, 0 0 0 2px var(--c); }
+.tape:focus-visible { outline: 3px solid var(--signal); outline-offset: 4px; }
+.tape .labelstrip { background: var(--label); color: var(--ink); border-radius: 4px; padding: 12px 14px 12px; position: relative; overflow: hidden; min-height: 150px; display: flex; flex-direction: column; }
+.tape .labelstrip::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+  background: linear-gradient(90deg, var(--c) 0 55%, var(--ink) 55% 60%, var(--c) 60% 72%, var(--ink) 72% 75%, var(--c) 75%); }
+.tape .no { font: 400 22px/1 var(--osd); margin-top: 8px; display: flex; justify-content: space-between; color: #4a4258; }
+.tape .t { font: 400 19px/1.05 var(--display); text-transform: uppercase; margin-top: 8px; text-wrap: balance; }
+.tape .tag { font-size: 13px; font-weight: 600; margin-top: auto; padding-top: 10px; color: #4a4258; }
+.tape .reels { display: flex; justify-content: center; gap: 40%; margin-top: 12px; padding: 10px 0 2px; background: #000; border-radius: 4px; position: relative; }
+.tape .reel { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #0a090f 0 22%, #e8e1cf 23% 30%, #2b2636 31% 100%); position: relative; }
+.tape .reel::before { content: ""; position: absolute; inset: 9px; border-radius: 50%;
+  background: conic-gradient(from 0deg, #e8e1cf 0 8%, transparent 8% 33%, #e8e1cf 33% 41%, transparent 41% 66%, #e8e1cf 66% 74%, transparent 74%);
+  -webkit-mask: radial-gradient(circle, transparent 0 34%, #000 35%); mask: radial-gradient(circle, transparent 0 34%, #000 35%); }
+.tape:hover .reel::before, .tape:focus-visible .reel::before { animation: spin 1.2s linear infinite; }
+.tape .stat-chip { position: absolute; top: -12px; right: 14px; background: var(--magenta); color: var(--phosphor); font: 400 17px/1 var(--osd); padding: 6px 9px; border-radius: 4px; transform: rotate(3deg); letter-spacing: .03em; box-shadow: 2px 2px 0 #05040a; }
+.tape[hidden] { display: none !important; }
+.empty { margin-top: 24px; color: var(--dim); }
+
+/* ---------- Brands crawl ---------- */
+.brands { overflow: hidden; margin-top: 40px; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.brands .track { display: flex; width: max-content; animation: crawl 26s linear infinite; }
+.brands span { font: 400 clamp(36px, 6vw, 72px)/1 var(--outline); padding: 0 34px; white-space: nowrap; color: var(--phosphor); display: flex; align-items: center; gap: 68px; }
+.brands span::after { content: "✦"; font-family: var(--body); color: var(--signal); font-size: .5em; }
+
+/* ---------- Services / programming guide ---------- */
+.prog { display: grid; gap: 16px; margin-top: 44px; }
+.show { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.05fr); gap: 0; border: 2px solid var(--tube-3); border-radius: 16px; overflow: hidden; background: var(--tube-2); scroll-margin-top: 90px; transition: border-color .2s; }
+.show:hover, .show.hit { border-color: var(--signal); }
+.show .slot { background: var(--c); color: var(--ink); padding: 20px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.show .slot b { font: 400 44px/1 var(--osd); }
+.show .slot small { font: 700 12px/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; }
+.show .what { padding: 22px 24px; }
+.show .what h3 { margin: 0; font: 400 clamp(22px, 2.6vw, 30px)/1.05 var(--display); text-transform: uppercase; }
+.show .what p { margin: 10px 0 0; color: var(--dim); }
+.show ul { margin: 0; padding: 22px 24px 22px 44px; border-left: 1px dashed var(--tube-3); display: grid; gap: 8px; align-content: center; font-size: 15px; }
+.show li::marker { content: "▸  "; color: var(--signal); }
+@media (max-width: 860px) { .show { grid-template-columns: 1fr; } .show .slot { flex-direction: row; align-items: center; } .show ul { border-left: 0; border-top: 1px dashed var(--tube-3); } }
+
+/* ---------- Quiz ---------- */
+.quiz { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px; background: #07060c; border: 2px solid var(--tube-3); border-radius: 20px; padding: clamp(20px, 4vw, 40px); scroll-margin-top: 90px; }
+.quiz .eyebrow { font: 400 20px/1 var(--osd); letter-spacing: .12em; text-transform: uppercase; color: var(--magenta); }
+.quiz h3 { font: 400 clamp(28px, 3.6vw, 42px)/1 var(--display); margin: 12px 0 8px; text-transform: uppercase; }
+.quiz .prog-bar { height: 10px; background: var(--tube-3); border-radius: 99px; overflow: hidden; margin-top: 20px; }
+.quiz .prog-bar i { display: block; height: 100%; width: 33%; background: repeating-linear-gradient(90deg, var(--signal) 0 10px, var(--orange) 10px 20px); transition: width .35s; animation: barmove 1s linear infinite; }
+@keyframes barmove { to { background-position: 20px 0; } }
+.quiz .step { font: 400 22px/1 var(--osd); color: var(--green); margin-top: 10px; }
+.quiz fieldset { border: 0; margin: 0; padding: 0; }
+.quiz legend { font: 700 22px/1.25 var(--body); margin-bottom: 16px; }
+.quiz .opts { display: grid; gap: 10px; }
+.quiz .opts button { cursor: pointer; text-align: left; display: flex; gap: 14px; align-items: center; background: var(--tube-2); border: 2px solid var(--tube-3); color: var(--phosphor); border-radius: 12px; padding: 14px 16px; font: 500 16px/1.3 var(--body); transition: border-color .15s, transform .15s; }
+.quiz .opts button:hover { border-color: var(--signal); transform: translateX(4px); }
+.quiz .opts button kbd { font: 400 20px/1 var(--osd); width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 6px; background: var(--tube-3); color: var(--signal); }
+.quiz .result h4 { font: 400 clamp(26px, 3vw, 36px)/1.05 var(--display); margin: 10px 0; color: var(--signal); text-transform: uppercase; }
+.quiz .result .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; align-items: center; }
+.linkbtn { background: none; border: 0; color: var(--dim); cursor: pointer; font: 400 20px var(--osd); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .quiz { grid-template-columns: 1fr; } }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); margin-top: 8px; }
+.contact .side p { color: var(--dim); font-size: 18px; }
+form.f { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: var(--tube-2); border: 2px solid var(--tube-3); border-radius: 20px; padding: clamp(18px, 3vw, 30px); }
+form.f .full { grid-column: 1 / -1; }
+form.f label { display: grid; gap: 6px; font: 400 19px/1 var(--osd); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+form.f input, form.f textarea { width: 100%; background: #07060c; border: 2px solid var(--tube-3); color: var(--phosphor); border-radius: 10px; padding: 12px 14px; font: 400 16px/1.4 var(--body); }
+form.f input:focus, form.f textarea:focus { border-color: var(--signal); outline: none; }
+form.f textarea { min-height: 120px; resize: vertical; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { cursor: pointer; border: 2px solid var(--tube-3); background: transparent; color: var(--phosphor); padding: 8px 14px; border-radius: 999px; font: 500 14px/1 var(--body); }
+.chips button[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); color: var(--ink); }
+.status { font: 400 20px/1.3 var(--osd); color: var(--signal); min-height: 1.3em; }
+@media (max-width: 760px) { .contact { grid-template-columns: 1fr; } form.f { grid-template-columns: 1fr; } }
+
+/* ---------- Sign-off / footer ---------- */
+.signoff { margin-top: 40px; position: relative; overflow: hidden; }
+.signoff .bars7 { display: grid; grid-template-columns: repeat(7, 1fr); height: 140px; }
+.signoff .bars7 i:nth-child(1){background:#c9c9c9}.signoff .bars7 i:nth-child(2){background:#d6c800}.signoff .bars7 i:nth-child(3){background:#00c4d0}.signoff .bars7 i:nth-child(4){background:#00b84a}.signoff .bars7 i:nth-child(5){background:#c400c4}.signoff .bars7 i:nth-child(6){background:#d10000}.signoff .bars7 i:nth-child(7){background:#1414d0}
+.signoff .msg { position: absolute; inset: 0; display: grid; place-items: center; }
+.signoff .msg span { background: #000; color: var(--phosphor); font: 400 clamp(18px, 3vw, 30px)/1 var(--display); padding: 14px 22px; border: 3px solid var(--phosphor); text-transform: uppercase; text-align: center; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; padding-block: 26px calc(26px + env(safe-area-inset-bottom, 0px)); font: 400 20px/1 var(--osd); color: var(--dim); letter-spacing: .04em; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--signal); }
+
+/* ---------- Case study dialog ---------- */
+dialog.case { width: min(920px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 0; border-radius: 20px; background: var(--tube-2); color: var(--phosphor); box-shadow: 0 0 0 2px var(--c, var(--signal)), 0 40px 120px rgba(0,0,0,.7); overflow: auto; }
+dialog.case::backdrop { background: rgba(5,4,10,.8); backdrop-filter: blur(4px); }
+dialog.case[open] { animation: tapein .35s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes tapein { from { transform: translateY(40px) scaleY(.92); opacity: 0; } }
+.case .top { background: var(--label); color: var(--ink); padding: 28px clamp(20px, 4vw, 40px) 26px; position: relative; }
+.case .top::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: linear-gradient(90deg, var(--c) 0 55%, var(--ink) 55% 60%, var(--c) 60% 72%, var(--ink) 72% 75%, var(--c) 75%); }
+.case .top .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px; font: 400 22px/1 var(--osd); color: #4a4258; }
+.case .close { background: var(--ink); color: var(--label); border: 0; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; font: 400 22px/1 var(--osd); flex: none; }
+.case h3 { font: 400 clamp(28px, 4.4vw, 50px)/1 var(--display); text-transform: uppercase; margin: 12px 0 0; text-wrap: balance; }
+.case .ledep { font: 500 18px/1.5 var(--body); margin: 14px 0 0; max-width: 62ch; }
+.case .body { padding: clamp(20px, 4vw, 40px); display: grid; gap: 26px; }
+.case .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.case .facts div { background: #07060c; border: 1px solid var(--tube-3); border-radius: 10px; padding: 12px 14px; }
+.case .facts dt { font: 400 18px/1 var(--osd); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.case .facts dd { margin: 6px 0 0; font-weight: 700; }
+.case .result { background: var(--signal); color: var(--ink); border-radius: 12px; padding: 18px 20px; font: 700 clamp(17px, 2vw, 21px)/1.4 var(--body); }
+.case .result small { display: block; font: 400 20px/1 var(--osd); letter-spacing: .1em; margin-bottom: 8px; }
+.case h4 { margin: 0 0 8px; font: 400 20px/1 var(--osd); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
+.case .did p { margin: 0; max-width: 68ch; }
+.case .links { display: flex; flex-wrap: wrap; gap: 12px; }
+.case .vid { position: relative; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; }
+.case .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.case .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px dashed var(--tube-3); padding-top: 18px; }
+.case .foot button { background: none; border: 0; color: var(--phosphor); cursor: pointer; font: 400 22px/1 var(--osd); letter-spacing: .04em; padding: 6px 0; }
+.case .foot button:hover { color: var(--signal); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .roll { display: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scan" aria-hidden="true"></div>
+<div class="roll" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="rec" aria-hidden="true"></span>Dietrich Simpson</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="#contact">Let’s Talk</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="osd-row" aria-hidden="true">
+        <span class="play">PLAY &nbsp;SP</span>
+        <span>CH 03 · COLUMBUS, OH</span>
+        <span id="tc">00:00:00:00</span>
+      </div>
+      <p class="hello">Hello, I’m <b>Dietrich Simpson</b></p>
+      <h1 class="headline" aria-label="Marketing Director.">
+        <span class="l1">Marketing <span class="portrait"><img src="headshot.jpg" alt="Dietrich Simpson"></span></span>
+        <span class="l2">Director<span class="dot">.</span></span>
+      </h1>
+      <div class="hero-foot">
+        <p>I lead marketing and communications for <em>Rock City Church</em>, across five campuses and a wider media audience. Based in Columbus, Ohio.</p>
+        <a class="orb" href="#contact" aria-label="Let’s Talk">
+          <svg viewBox="0 0 148 148" aria-hidden="true"><defs><path id="circ" d="M74,74 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+            <text><textPath href="#circ">LET’S TALK ✦ LET’S TALK ✦ LET’S TALK ✦ </textPath></text></svg>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="crawl" aria-label="Highlights">
+    <div class="tag"><span class="rec" aria-hidden="true"></span>LIVE</div>
+    <div class="track" id="crawlTrack"></div>
+  </div>
+
+  <!-- ABOUT + STATS -->
+  <section class="block" id="about">
+    <div class="water" aria-hidden="true">ABOUT</div>
+    <div class="wrap">
+      <div class="about">
+        <div class="frame">
+          <img src="headshot.jpg" alt="Dietrich Simpson">
+          <a class="sticker" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">↗<br>LinkedIn</a>
+        </div>
+        <div>
+          <span class="pill">About Me</span>
+          <p class="big">I’m <b>Dietrich Simpson</b> — a <b>Director of Marketing &amp; Communications</b> leading <b>multi-campus campaigns</b>, <b>broadcast media</b>, and <b>custom web products</b> out of <b>Columbus, Ohio</b>.</p>
+        </div>
+      </div>
+      <div class="stats">
+        <a class="stat" href="#provision-conference" data-open="provision-conference">
+          <span class="go" aria-hidden="true">↗</span>
+          <div class="lbl">Provision Conference</div>
+          <div class="val" data-count="provision">300→1K+</div>
+          <div class="note">Sold out in 1 week, 2023</div>
+        </a>
+        <a class="stat" href="#year-15-social-and-communications" data-open="year-15-social-and-communications">
+          <span class="go" aria-hidden="true">↗</span>
+          <div class="lbl">Year 15 Impressions</div>
+          <div class="val" data-count="imp">22.2M+</div>
+          <div class="note">Social &amp; communications</div>
+        </a>
+        <a class="stat" href="#what-happens-when-i-die" data-open="what-happens-when-i-die">
+          <span class="go" aria-hidden="true">↗</span>
+          <div class="lbl">Series In-Person Reach</div>
+          <div class="val" data-count="reach">11K+</div>
+          <div class="note">“What Happens When I Die”</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ON AIR: channels -->
+  <section class="block" id="on-air" style="padding-top:0">
+    <div class="wrap">
+      <span class="pill">On the Air</span>
+      <h2>Flip <span class="o">the</span> <span class="y">channel.</span></h2>
+      <p class="lede">Campaign spots, broadcast segments, and the streaming platforms I built. Pick a channel from the guide or turn the dial.</p>
+      <div class="tvzone">
+        <div>
+          <div class="tv">
+            <div class="screen" id="screen">
+              <div id="chanHost"></div>
+              <canvas class="static" id="static" width="160" height="120" aria-hidden="true"></canvas>
+              <div class="glass" aria-hidden="true"></div>
+            </div>
+            <div class="knobs">
+              <span class="brand">DS · TRINITRON-ISH</span>
+              <div class="dial">
+                <button type="button" id="chDown" aria-label="Previous channel">−</button>
+                <button type="button" id="chUp" aria-label="Next channel">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="guide">
+          <h3>TV GUIDE · TONIGHT</h3>
+          <ol id="guide"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK: VHS shelf -->
+  <section class="block" id="work" style="padding-top:0">
+    <div class="water" aria-hidden="true">WORK</div>
+    <div class="wrap">
+      <span class="pill">Portfolio</span>
+      <h2>Selected <span class="o">Works</span></h2>
+      <p class="lede">Campaigns, sites, and communications systems. Here is the work I can show. Pull a tape off the shelf to play the full case study.</p>
+      <div class="filters" role="group" aria-label="Filter work">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="marketing" aria-pressed="false">Marketing</button>
+        <button type="button" data-f="communications" aria-pressed="false">Communications</button>
+        <button type="button" data-f="web" aria-pressed="false">Web</button>
+        <button type="button" data-f="brand" aria-pressed="false">Brand campaigns</button>
+      </div>
+      <div class="shelf" id="shelf"></div>
+      <p class="empty" id="empty" hidden>Nothing in this category here yet. <button type="button" class="linkbtn" data-f-reset>See all work.</button></p>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="block" id="brands" style="padding-top:0">
+    <div class="wrap">
+      <span class="pill">Brands</span>
+      <h2>Trusted <span class="o">By</span> Brands</h2>
+    </div>
+    <div class="brands" aria-label="NBC, ABC, iHeart, Yext, Ford, Manta, Bank of America">
+      <div class="track" id="brandTrack" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="block" id="services" style="padding-top:0">
+    <div class="water" aria-hidden="true">SERVICES</div>
+    <div class="wrap">
+      <span class="pill">Services</span>
+      <h2>How I <span class="o">—</span> <span class="y">Help.</span></h2>
+      <p class="lede">Available for select consulting projects. Brand and campaign strategy, website build or rebuild, and communications systems. <a href="#quiz" style="color:var(--signal)">Not sure? Take the quiz →</a></p>
+
+      <div class="prog">
+        <article class="show" id="brand" style="--c: var(--signal)">
+          <div class="slot"><b>01</b><small>Brand &amp; Campaign</small></div>
+          <div class="what"><h3>Brand &amp; campaign strategy</h3>
+            <p>For organizations that need a clear message and a plan to get it in front of the right people. I plan the campaign, write the through-line, and line up the channels and media around it.</p></div>
+          <ul>
+            <li>Campaign planning and messaging across email, SMS, social, web, and app</li>
+            <li>Brand campaigns with broadcast and radio partners, including NBC and ABC affiliates, iHeartMedia, Radio One, and Salem Media Group</li>
+            <li>Media targeting, rates, and measurement</li>
+            <li>Aligning leadership, creative partners, and vendors around campaign priorities</li>
+          </ul>
+        </article>
+        <article class="show" id="web" style="--c: var(--cyan)">
+          <div class="slot"><b>02</b><small>Web</small></div>
+          <div class="what"><h3>Website build/rebuild</h3>
+            <p>For teams that need a site that is clear, maintained, and works on desktop and mobile. I can build a new one or rebuild what you have.</p></div>
+          <ul>
+            <li>Website development, maintenance, and content updates</li>
+            <li>Navigation and usability on desktop and mobile</li>
+            <li>WordPress and Elementor</li>
+          </ul>
+        </article>
+        <article class="show" id="systems" style="--c: var(--magenta)">
+          <div class="slot"><b>03</b><small>Systems</small></div>
+          <div class="what"><h3>Communications systems</h3>
+            <p>For organizations that need email, SMS, web, and app messaging to run as one system. I help put the tools in order and keep the voice consistent.</p></div>
+          <ul>
+            <li>Email and SMS programs</li>
+            <li>Coordinating web, app, and messaging so the voice stays consistent</li>
+            <li>Experience with Mailchimp, Clearstream, Rock RMS, Subsplash, Statusbrew, Google Analytics, Wrike, and Microsoft 365</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="quiz" id="quiz">
+        <div>
+          <div class="eyebrow">Quick quiz</div>
+          <h3>Which service fits you?</h3>
+          <p style="color:var(--dim);margin:0">Three quick questions.</p>
+          <div class="prog-bar" aria-hidden="true"><i id="qbar"></i></div>
+          <div class="step" id="qstep">Question 1 of 3</div>
+        </div>
+        <div id="qbody" aria-live="polite">
+          <noscript><p>The quiz needs JavaScript. You can <a href="#contact">get in touch</a> directly instead.</p></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <div class="side">
+          <span class="pill">Get in Touch</span>
+          <h2>Let’s Make an <span class="o">—</span> <span class="y">Impact</span></h2>
+          <p>Based in Columbus, Ohio. Available for select consulting projects. Tell me what you are working on. I will write back.</p>
+          <a class="btn ghost" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">↗ LinkedIn</a>
+        </div>
+        <form class="f" id="cform" novalidate>
+          <label for="f-name">Name<input id="f-name" name="name" type="text" placeholder="Your name" required></label>
+          <label for="f-company">Company<input id="f-company" name="company" type="text" placeholder="Company"></label>
+          <label for="f-email">Email<input id="f-email" name="email" type="email" placeholder="you@example.com" required></label>
+          <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" placeholder="Optional"></label>
+          <label class="full" for="f-details">Project details<textarea id="f-details" name="details" placeholder="What are you working on?" required></textarea></label>
+          <div class="full" style="display:grid;gap:10px">
+            <span style="font:400 19px/1 var(--osd);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">I’m interested in</span>
+            <div class="chips" id="chips" role="group" aria-label="I’m interested in">
+              <button type="button" aria-pressed="false">Marketing Leadership</button>
+              <button type="button" aria-pressed="false">Communications</button>
+              <button type="button" aria-pressed="false">Web Development</button>
+              <button type="button" aria-pressed="false">Consulting</button>
+              <button type="button" aria-pressed="false">Brand Campaigns</button>
+            </div>
+          </div>
+          <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+            <button class="btn" type="submit">Let’s Talk ↗</button>
+            <span class="status" id="fstatus" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="signoff" aria-hidden="true">
+  <div class="bars7"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="msg"><span>Thanks for watching</span></div>
+</div>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Dietrich Simpson · Columbus, OH</span>
+    <nav aria-label="Footer">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="case" id="case" aria-labelledby="caseTitle"></dialog>
+
+<script>
+(() => {
+const LI = "https://www.linkedin.com/in/dietrich-simpson-317a29451/";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Live iframes can't load inside a sandboxed preview frame; the real site embeds the Vimeo player.
+const canEmbed = !/claude|anthropic/.test(location.hostname);
+const VIMEO = "https://player.vimeo.com/video/145676366";
+
+const WORK = [
+ { slug:"driving-the-american-dream", title:"Ford × Manta — Driving the American Dream", tag:"Brand campaigns · October 2015", f:["marketing","brand"], c:"#38e1ff",
+   lede:"I ran this October 2015 campaign for Ford Transit and Transit Connect commercial work vans, in partnership with Manta Media.",
+   video:true, caption:"Campaign spot featuring La Patisserie, one of the three award recipients.",
+   facts:[["Partners","Ford and Manta Media"],["Year","October 2015"],["Type","Brand campaign"]],
+   links:[["Watch campaign spot →","https://vimeopro.com/levitate/transportation/video/145676366"],["Ford Media Center release →","https://media.lincoln.com/content/fordmedia/fna/us/en/news/2015/10/01/entrepreneurs-rely-on-flexible-tech-savvy-vehicles.html"],["Manta →","https://www.manta.com"]],
+   did:"I ran Driving the American Dream, Ford and Manta Media’s October 2015 campaign for Ford Transit and Transit Connect commercial work vans. The campaign paired a Manta survey of 1,202 small business owners with $5,000 van-upfit awards for three small business owners, including two in Columbus.",
+   chip:"1,202 owners surveyed" },
+ { slug:"rock-city-church", title:"Rock City Church", tag:"Website · Marketing, Communications & Broadcast", f:["marketing","communications","web"], c:"#ffd400",
+   lede:"Marketing, communications, and digital/web leadership for Rock City Church, including the live site at rockcitychurch.tv, plus Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, and the Toys for Tots partnership with ABC 6 / FOX 28.",
+   facts:[["Client","Rock City Church"],["Role","Director of Marketing & Communications"],["Type","Website, marketing, communications & broadcast"]],
+   links:[["Visit the site →","https://rockcitychurch.tv"],["Watch ABC 6 segment →","https://abc6onyourside.com/features/toys-for-tots/rock-city-church-partners-with-abc-6-for-toys-for-tots"],["Watch FOX 28 segment →","https://myfox28columbus.com/features/good-day-extra/rock-city-church-gears-up-for-christmas-with-toy-drive-and-outreach-events-in-columbus"]],
+   did:"I lead marketing and communications for Rock City Church, across five campuses plus online, television, and prison ministry audiences. I plan campaigns, direct the message across email, SMS, social, web, and app, and I build and oversee websites, including the live site at rockcitychurch.tv. I also ran Rock City Church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the church’s Toys for Tots partnership with ABC 6 / FOX 28. That work includes an ABC 6 Toys for Tots and Christmas Eve interview in December 2023 and an ABC 6 / FOX 28 Good Day Extra interview in November 2024 on Christmas outreach and Toys for Tots.",
+   chip:"5 campuses" },
+ { slug:"christmas-tv-toys-for-tots", title:"Christmas TV & Toys for Tots", tag:"Broadcast & community campaigns · Rock City Church", f:["marketing","communications","brand"], c:"#ff3d8b",
+   lede:"I ran Rock City Church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the church’s Toys for Tots partnership with ABC 6 / FOX 28.",
+   facts:[["Client","Rock City Church"],["Role","Director of Marketing & Communications"],["Type","Broadcast & community campaigns"]],
+   links:[["Watch ABC 6 segment →","https://abc6onyourside.com/features/toys-for-tots/rock-city-church-partners-with-abc-6-for-toys-for-tots"],["Watch FOX 28 segment →","https://myfox28columbus.com/features/good-day-extra/rock-city-church-gears-up-for-christmas-with-toy-drive-and-outreach-events-in-columbus"]],
+   did:"I ran Rock City Church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the church’s Toys for Tots partnership with ABC 6 / FOX 28. That work includes an ABC 6 Toys for Tots and Christmas Eve interview in December 2023 and an ABC 6 / FOX 28 Good Day Extra interview in November 2024 on Christmas outreach and Toys for Tots.",
+   chip:"NBC4 · ABC 6 · FOX 28" },
+ { slug:"year-15-social-and-communications", title:"Year 15 social and communications", tag:"Marketing & Communications · 2025–2026", f:["marketing","communications"], c:"#3ff0a1",
+   lede:"Led marketing and communications across five campuses, plus online, television, and prison ministry audiences. Directed messaging across email, SMS, social, web, and app.",
+   facts:[["Client","Rock City Church"],["Role","Director of Marketing & Communications"],["Year","2025–2026"],["Type","Marketing & Communications"]],
+   did:"Led marketing and communications across five campuses, plus online, television, and prison ministry audiences. Directed messaging across email, SMS, social, web, and app for sermon series, ministry events, baptisms, and annual reporting.",
+   result:"22,280,000 impressions, 938,150 engagements, 30,710 in follower growth, and 1,830 posts in Year 15 (Sep 2025–Aug 2026).",
+   chip:"22,280,000 impressions" },
+ { slug:"what-happens-when-i-die", title:"“What Happens When I Die” series", tag:"Brand campaigns · 2025", f:["marketing","brand"], c:"#ff7a1a",
+   lede:"Directed campaign communications for the series, including interview videos with Pastor John Burke.",
+   facts:[["Client","Rock City Church"],["Role","Director of Marketing & Communications"],["Year","2025"],["Type","Brand campaigns"]],
+   did:"Directed campaign communications for the series, including interview videos with Pastor John Burke.",
+   result:"More than 11,000 people in person over two consecutive Sundays. The John Burke interview videos received more than 465,000 views, the most-viewed videos the church has posted.",
+   chip:"11,000+ in person" },
+ { slug:"year-15-annual-report", title:"Year 15 Annual Report", tag:"Communications · 2026", f:["communications"], c:"#a68bff",
+   lede:"Oversaw production of Rock City Church’s Year 15 Annual Report, covering a year of five-campus communications.",
+   facts:[["Client","Rock City Church"],["Role","Director of Marketing & Communications"],["Year","2026"],["Type","Communications"]],
+   did:"Oversaw production of Rock City Church’s Year 15 Annual Report, covering a year of five-campus communications." },
+ { slug:"stashouse-originals", title:"Stashouse Originals", tag:"Brand & ecommerce", f:["brand","web"], c:"#ff3d8b",
+   lede:"My throwback and retro apparel brand and ecommerce storefront.",
+   facts:[["Type","Brand & ecommerce"],["Location","Columbus, Ohio"],["Site","stashouse.clothing"]],
+   links:[["Visit the site →","https://www.stashouse.clothing"]],
+   did:"Stashouse Originals is my throwback and retro apparel brand and ecommerce storefront. We make vintage-inspired tribute tees and hoodies for the music, sports, and moments we grew up on, from Columbus, Ohio." },
+ { slug:"sixonefor-designs", title:"sixonefor designs", tag:"Web · Pataskala & Columbus", f:["web"], c:"#38e1ff",
+   lede:"My web development studio, building custom websites for local businesses around Pataskala and Columbus.",
+   facts:[["Type","Web development studio"],["Location","Pataskala, Ohio"],["Site","sixonefor.design"]],
+   links:[["Visit the site →","https://sixonefor.design"]],
+   did:"sixonefor designs is my web development studio, building custom websites for local businesses around Pataskala and Columbus — restaurants, salons, contractors, shops, and similar businesses. The studio offers a free branded mock of a new site in 24 hours, then a live site in 48 hours if you decide to move forward.",
+   chip:"Mock in 24 hrs" },
+ { slug:"provision-conference", title:"Provision Conference", tag:"Conference marketing · Faith Life Church / Faith Life Now", f:["marketing","communications","brand"], c:"#ffd400",
+   lede:"I oversaw marketing for Provision Conference, Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio, for the last three years. Attendance grew from 300 to over 1,000, and the 2023 conference sold out in a week.",
+   facts:[["Client","Faith Life Church / Faith Life Now"],["Role","Oversaw marketing"],["Type","Annual conference"]],
+   links:[["Visit the site →","https://provisionconference.com/"],["2026 conference videos →","https://go.watchfln.com/products/provision-conference-2026"],["2025 conference videos →","https://go.watchfln.com/products/provision-conference-2025"]],
+   did:"I oversaw marketing for Provision Conference, Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio, for the last three years.",
+   result:"Grew attendance from 300 to over 1,000, selling out in a week in 2023.",
+   chip:"300 → 1,000+" },
+ { slug:"faith-life-now-tv", title:"Faith Life Now TV", tag:"Streaming platform", f:["web"], c:"#3ff0a1",
+   lede:"I built Faith Life Now TV and lead direction.",
+   facts:[["Type","Streaming platform"],["Site","go.watchfln.com"]],
+   links:[["Visit the site →","https://go.watchfln.com"]],
+   did:"I built Faith Life Now TV and lead direction. The platform is a place to stream FLN TV wherever you are—24/7. Watching is free, with no monthly fee, and it is available on multiple devices, including iPhone, Apple TV, Android, Android TV, and Roku. No television provider is required.",
+   chip:"24/7 streaming" },
+ { slug:"faith-life-connect", title:"Faith Life Connect", tag:"iOS app", f:["web"], c:"#a68bff",
+   lede:"I built Faith Life Connect, a free iOS app for spiritual growth, connection, and faith-based resources.",
+   facts:[["Type","iOS app"],["Category","Social Networking"],["Availability","Free on the App Store"]],
+   links:[["View on the App Store →","https://apps.apple.com/us/app/faith-life-connect/id1582224801"]],
+   did:"I built Faith Life Connect, a free iOS app. It is an all-in-one platform for spiritual growth, connection, and faith-based resources: watch teachings and conference replays, join the Online Campus livestream on Saturdays and Sundays, find small groups and online events, and use curriculum, books, and courses from Faith Life Now. The App Store listing describes it as Connect. Learn. Transform." },
+ { slug:"genesis-hospital-web-development", title:"Genesis HealthCare System", tag:"Website & Marketing · 2015–2019", f:["web","marketing"], c:"#ff7a1a",
+   lede:"Oversaw the website and marketing, and helped develop the plan and roll out Yext for all their locations.",
+   facts:[["Client","Genesis HealthCare System"],["Year","2015–2019"],["Type","Website & marketing"]],
+   links:[["Visit the site →","https://www.genesishcs.org"]],
+   did:"Oversaw the website and marketing for Genesis HealthCare System, an integrated healthcare delivery system based in Zanesville, Ohio, for four years (2015–2019). Helped develop the plan and roll out Yext for all their locations.",
+   chip:"4 years" }
+];
+
+const CHANNELS = [
+ { ch:"02", call:"FORD × MANTA", bg:"linear-gradient(135deg,#0b2a52,#05101f)", kicker:"Campaign spot · Oct 2015", title:"Driving the American Dream",
+   sub:"Campaign spot featuring La Patisserie, one of the three award recipients. Ford Transit × Manta Media.",
+   ticker:"1,202 SMALL BUSINESS OWNERS SURVEYED ✦ $5,000 VAN-UPFIT AWARDS ✦ TWO WINNERS IN COLUMBUS ✦ ",
+   watch:"https://vimeopro.com/levitate/transportation/video/145676366", vimeo:true, slug:"driving-the-american-dream" },
+ { ch:"06", call:"ABC 6", bg:"linear-gradient(135deg,#3a0b2a,#12040e)", kicker:"Broadcast · Dec 2023", title:"Toys for Tots × Christmas Eve",
+   sub:"ABC 6 studio interview on Rock City Church’s Toys for Tots partnership and Christmas Eve services.",
+   ticker:"ROCK CITY CHURCH PARTNERS WITH ABC 6 FOR TOYS FOR TOTS ✦ ",
+   watch:"https://abc6onyourside.com/features/toys-for-tots/rock-city-church-partners-with-abc-6-for-toys-for-tots", slug:"christmas-tv-toys-for-tots" },
+ { ch:"28", call:"FOX 28", bg:"linear-gradient(135deg,#2b1a05,#0f0802)", kicker:"Good Day Extra · Nov 2024", title:"Gearing up for Christmas",
+   sub:"ABC 6 / FOX 28 Good Day Extra interview on Christmas outreach and Toys for Tots in Columbus.",
+   ticker:"TOY DRIVE AND OUTREACH EVENTS IN COLUMBUS ✦ ",
+   watch:"https://myfox28columbus.com/features/good-day-extra/rock-city-church-gears-up-for-christmas-with-toy-drive-and-outreach-events-in-columbus", slug:"christmas-tv-toys-for-tots" },
+ { ch:"15", call:"PROVISION", bg:"linear-gradient(135deg,#1f1650,#0a0720)", kicker:"Conference videos · 2026", title:"Provision Conference 2026",
+   sub:"Sessions from the annual conference in New Albany, Ohio. Attendance grew from 300 to over 1,000.",
+   ticker:"SOLD OUT IN ONE WEEK · 2023 ✦ 300 → 1,000+ ATTENDEES ✦ ",
+   watch:"https://go.watchfln.com/products/provision-conference-2026", slug:"provision-conference" },
+ { ch:"25", call:"PROVISION", bg:"linear-gradient(135deg,#123a3a,#041414)", kicker:"Conference videos · 2025", title:"Provision Conference 2025",
+   sub:"The 2025 conference sessions, streaming on Faith Life Now TV.",
+   ticker:"FAITH LIFE CHURCH ✦ FAITH LIFE NOW ✦ NEW ALBANY, OHIO ✦ ",
+   watch:"https://go.watchfln.com/products/provision-conference-2025", slug:"provision-conference" },
+ { ch:"24", call:"FLN TV", bg:"linear-gradient(135deg,#0d3b22,#03130a)", kicker:"Streaming platform · I built it", title:"Faith Life Now TV",
+   sub:"Stream FLN TV wherever you are—24/7. Free, no monthly fee, on iPhone, Apple TV, Android, Android TV, and Roku.",
+   ticker:"NOW STREAMING 24/7 ✦ NO TV PROVIDER REQUIRED ✦ ",
+   watch:"https://go.watchfln.com", slug:"faith-life-now-tv" }
+];
+
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+$("#yr").textContent = new Date().getFullYear();
+
+/* ---- running VCR timecode ---- */
+const tc = $("#tc"); const t0 = performance.now();
+const pad = n => String(n).padStart(2, "0");
+function tick(){ const ms = performance.now() - t0, f = Math.floor(ms/1000*30);
+  tc.textContent = `${pad(Math.floor(f/108000))}:${pad(Math.floor(f/1800)%60)}:${pad(Math.floor(f/30)%60)}:${pad(f%30)}`;
+  if (!reduce) requestAnimationFrame(tick); }
+tick();
+
+/* ---- crawls ---- */
+const crawlItems = ["<b>22.2M+</b> impressions in Year 15","Provision Conference <b>300 → 1,000+</b>","<b>465,000+</b> views on the John Burke interviews","Christmas TV on <b>NBC4 · ABC 6 · FOX 28</b>","<b>938,150</b> engagements","Built <b>Faith Life Now TV</b> + <b>Faith Life Connect</b>","Ford × Manta · <b>October 2015</b>","Available for <b>select consulting projects</b>"];
+const crawlHTML = crawlItems.map(t => `<span class="item">${t}</span>`).join("");
+$("#crawlTrack").innerHTML = crawlHTML + crawlHTML;
+const brands = ["NBC","ABC","iHeart","Yext","Ford","Manta","Bank of America"];
+const bHTML = brands.map(b => `<span>${b}</span>`).join("");
+$("#brandTrack").innerHTML = bHTML + bHTML;
+
+/* ---- stat counters (final values are in the markup; animation replays them on view) ---- */
+const counters = {
+  provision: p => `${Math.round(300 + 700*p) >= 1000 ? "300→1K+" : "300→" + Math.round(300 + 700*p)}`,
+  imp: p => `${(22.2*p).toFixed(1)}M${p>=1?"+":""}`,
+  reach: p => `${Math.round(11*p)}K${p>=1?"+":""}`
+};
+if (!reduce && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const fn = counters[e.target.dataset.count]; const start = performance.now(), dur = 1600;
+    const step = now => { const p = Math.min(1, (now-start)/dur), ease = 1 - Math.pow(1-p, 3);
+      e.target.textContent = fn(ease); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  document.querySelectorAll("[data-count]").forEach(el => io.observe(el));
+}
+
+/* ---- TV + channel guide ---- */
+const host = $("#chanHost"), screen = $("#screen"), cv = $("#static"), cx = cv.getContext("2d");
+let cur = 0, staticRaf = 0;
+function noise(){ const img = cx.createImageData(cv.width, cv.height), d = img.data;
+  for (let i = 0; i < d.length; i += 4){ const v = Math.random()*255; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; }
+  cx.putImageData(img, 0, 0); staticRaf = requestAnimationFrame(noise); }
+function renderChannel(i){
+  const c = CHANNELS[i];
+  host.innerHTML = `<div class="chan" style="--bg:${c.bg.split(",").pop().replace(")","")};background:${c.bg}">
+    <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fade" aria-hidden="true"></div>
+    <div class="ticker" aria-hidden="true"><span>${(c.ticker).repeat(6)}</span></div>
+    <span class="call">${esc(c.call)}</span><span class="num" aria-hidden="true">CH ${c.ch}</span>
+    <div class="kicker">${esc(c.kicker)}</div>
+    <div class="ttl">${esc(c.title)}</div>
+    <div class="sub">${esc(c.sub)}</div>
+    <div class="acts">
+      ${c.vimeo && canEmbed ? `<button class="btn" type="button" data-play>▶ Play the spot</button>` : `<a class="btn" href="${c.watch}" target="_blank" rel="noopener">▶ Watch now ↗</a>`}
+      <button class="btn ghost" type="button" data-open="${c.slug}">Case study</button>
+    </div></div>`;
+  const pb = host.querySelector("[data-play]");
+  if (pb) pb.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = VIMEO + "?autoplay=1"; f.allow = "autoplay; fullscreen; picture-in-picture"; f.title = "Manta Ford - Patisserie - AmericanDream";
+    host.appendChild(f);
+  });
+  document.querySelectorAll("#guide button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+}
+function tune(i){
+  cur = (i + CHANNELS.length) % CHANNELS.length;
+  if (reduce) { renderChannel(cur); return; }
+  screen.classList.add("switching"); cancelAnimationFrame(staticRaf); noise();
+  setTimeout(() => renderChannel(cur), 180);
+  setTimeout(() => { screen.classList.remove("switching"); cancelAnimationFrame(staticRaf); }, 480);
+}
+$("#guide").innerHTML = CHANNELS.map((c, i) => `<li><button type="button" data-ch="${i}" aria-pressed="false">
+  <span class="ch">${c.ch}</span><span><span class="gt">${esc(c.title)}</span><span class="gs">${esc(c.call)} · ${esc(c.kicker)}</span></span></button></li>`).join("");
+$("#guide").addEventListener("click", e => { const b = e.target.closest("[data-ch]"); if (b) tune(+b.dataset.ch); });
+$("#chUp").addEventListener("click", () => tune(cur + 1));
+$("#chDown").addEventListener("click", () => tune(cur - 1));
+renderChannel(0);
+
+/* ---- VHS shelf ---- */
+$("#shelf").innerHTML = WORK.map((w, i) => `<button class="tape" type="button" data-open="${w.slug}" data-f="${w.f.join(" ")}" style="--c:${w.c}" aria-label="${esc(w.title)}: open case study">
+  ${w.chip ? `<span class="stat-chip">${esc(w.chip)}</span>` : ""}
+  <span class="labelstrip"><span class="no"><span>T-${pad(i+1)}</span><span>SP ▶</span></span>
+  <span class="t">${esc(w.title)}</span><span class="tag">${esc(w.tag)}</span></span>
+  <span class="reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span></button>`).join("");
+function filter(f){
+  document.querySelectorAll(".filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+  let n = 0; document.querySelectorAll(".tape").forEach(t => { const show = f === "all" || t.dataset.f.split(" ").includes(f); t.hidden = !show; n += show; });
+  $("#empty").hidden = n > 0;
+}
+document.querySelector(".filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) filter(b.dataset.f); });
+$("[data-f-reset]").addEventListener("click", () => filter("all"));
+
+/* ---- case study dialog ---- */
+const dlg = $("#case");
+function openCase(slug, push = true){
+  const i = WORK.findIndex(w => w.slug === slug); if (i < 0) return;
+  const w = WORK[i], nx = WORK[(i+1) % WORK.length];
+  dlg.style.setProperty("--c", w.c);
+  dlg.innerHTML = `<div class="top">
+      <div class="row"><span>T-${pad(i+1)} · ${esc(w.tag)}</span><button class="close" type="button" aria-label="Close" data-close>✕</button></div>
+      <h3 id="caseTitle">${esc(w.title)}</h3><p class="ledep">${esc(w.lede)}</p></div>
+    <div class="body">
+      ${w.video ? (canEmbed
+        ? `<div><div class="vid"><iframe src="${VIMEO}" title="Manta Ford - Patisserie - AmericanDream" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="color:var(--dim);margin:8px 0 0;font-size:14px">${esc(w.caption)}</p></div>`
+        : `<div><a class="btn" href="https://vimeopro.com/levitate/transportation/video/145676366" target="_blank" rel="noopener">▶ Watch the campaign spot ↗</a><p style="color:var(--dim);margin:8px 0 0;font-size:14px">${esc(w.caption)}</p></div>`) : ""}
+      <dl class="facts" style="margin:0">${w.facts.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      ${w.result ? `<div class="result"><small>RESULTS</small>${esc(w.result)}</div>` : ""}
+      <div class="did"><h4>What I did</h4><p>${esc(w.did)}</p></div>
+      ${w.links ? `<div><h4>Links</h4><div class="links">${w.links.map(([l,u], j) => `<a class="btn${j ? " ghost" : ""}" href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div></div>` : ""}
+      <div class="foot"><button type="button" data-close>← All work</button><button type="button" data-next="${nx.slug}">Next: ${esc(nx.title)} →</button></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#07060c;border-radius:14px;padding:18px 20px">
+        <div style="flex:1 1 260px"><div style="font:400 18px/1 var(--osd);letter-spacing:.12em;color:var(--magenta);text-transform:uppercase">Start a conversation</div>
+        <div style="font:400 26px/1.1 var(--display);text-transform:uppercase;margin-top:6px">Let’s talk</div>
+        <p style="margin:6px 0 0;color:var(--dim);font-size:15px">If this looks like the kind of work you need, I am available for select consulting projects.</p></div>
+        <button class="btn" type="button" data-contact>Get in touch →</button>
+        <a class="btn ghost" href="${LI}" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>`;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  if (push) { try { history.replaceState(null, "", "#" + slug); } catch (e) {} }
+}
+function closeCase(){ if (dlg.open) dlg.close(); }
+dlg.addEventListener("close", () => { if (WORK.some(w => "#" + w.slug === location.hash)) { try { history.replaceState(null, "", "#work"); } catch (e) {} } });
+dlg.addEventListener("click", e => {
+  if (e.target === dlg || e.target.closest("[data-close]")) return closeCase();
+  const n = e.target.closest("[data-next]"); if (n) return openCase(n.dataset.next);
+  if (e.target.closest("[data-contact]")) { closeCase(); $("#contact").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
+});
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (!o || dlg.contains(o)) return;
+  e.preventDefault(); openCase(o.dataset.open);
+});
+const fromHash = () => { const h = location.hash.slice(1); if (WORK.some(w => w.slug === h)) openCase(h, false); };
+addEventListener("hashchange", fromHash); fromHash();
+
+/* ---- quiz ---- */
+const Q = [
+  { q:"What brings you here?", o:[["We need a clearer message or a campaign plan","brand"],["We need a website built or rebuilt","web"],["Our email, SMS, web, and app feel disconnected","systems"],["Not sure yet",""]] },
+  { q:"What would help most?", o:[["A plan to reach the right people","brand"],["A site that works on desktop and mobile","web"],["One consistent voice across every channel","systems"],["Media targeting, rates, and measurement","brand"]] },
+  { q:"Which of these are you working with?", o:[["Broadcast, radio, or social media","brand"],["WordPress or Elementor","web"],["Email and SMS tools like Mailchimp or Clearstream","systems"],["None of these yet",""]] }
+];
+const R = {
+  brand:{ t:"Brand & campaign strategy", d:"Campaign planning, messaging, and media for organizations that need a clear message and a plan to get it in front of the right people.", chip:"Brand Campaigns" },
+  web:{ t:"Website build/rebuild", d:"Websites that are clear, maintained, and usable on desktop and mobile — from a new build to a rebuild of what you have.", chip:"Web Development" },
+  systems:{ t:"Communications systems", d:"Email, SMS, web, and app working as one system, so the message stays consistent and the tools stay in order.", chip:"Communications" }
+};
+let step = 0, score = {};
+function drawQ(){
+  const qb = $("#qbody");
+  if (step < Q.length) {
+    $("#qstep").textContent = `Question ${step+1} of 3`; $("#qbar").style.width = `${(step+1)/3*100}%`;
+    qb.innerHTML = `<fieldset><legend>${Q[step].q}</legend><div class="opts">${Q[step].o.map(([t,k], i) =>
+      `<button type="button" data-k="${k}"><kbd>${"ABCD"[i]}</kbd>${t}</button>`).join("")}</div></fieldset>`;
+  } else {
+    const best = ["brand","web","systems"].reduce((a, k) => (score[k]||0) > (score[a]||0) ? k : a, "brand"), r = R[best];
+    $("#qstep").textContent = "Signal locked"; $("#qbar").style.width = "100%";
+    qb.innerHTML = `<div class="result"><div class="eyebrow">Your best fit</div><h4>${r.t}</h4><p style="margin:0;color:var(--dim)">${r.d}</p>
+      <div class="acts"><button class="btn" type="button" data-go="${best}">Get in touch →</button>
+      <a class="btn ghost" href="#${best}" data-read="${best}">Read about it</a>
+      <button type="button" class="linkbtn" data-restart>Start over</button></div></div>`;
+  }
+}
+$("#qbody").addEventListener("click", e => {
+  const o = e.target.closest("[data-k]");
+  if (o) { if (o.dataset.k) score[o.dataset.k] = (score[o.dataset.k]||0) + 1; step++; return drawQ(); }
+  if (e.target.closest("[data-restart]")) { step = 0; score = {}; return drawQ(); }
+  const rd = e.target.closest("[data-read]");
+  if (rd) { e.preventDefault(); const el = $("#" + rd.dataset.read); el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 1600); return; }
+  const g = e.target.closest("[data-go]");
+  if (g) { const want = R[g.dataset.go].chip; document.querySelectorAll("#chips button").forEach(b => { if (b.textContent === want) b.setAttribute("aria-pressed", "true"); });
+    $("#contact").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
+});
+drawQ();
+
+/* ---- contact form ---- */
+$("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
+$("#cform").addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target, st = $("#fstatus");
+  const missing = ["f-name","f-email","f-details"].map(id => $("#" + id)).find(el => !el.value.trim() || !el.checkValidity());
+  if (missing) { st.textContent = `Add your ${missing.labels[0].firstChild.textContent.trim().toLowerCase()} to send.`; missing.focus(); return; }
+  st.textContent = "Sending…";
+  setTimeout(() => { st.innerHTML = `The form isn’t connected yet. Please reach out on <a href="${LI}" target="_blank" rel="noopener">LinkedIn</a> for now.`; }, 700);
+});
+})();
+</script>
+</body>
+</html>
