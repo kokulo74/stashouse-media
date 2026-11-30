@@ -1,16 +1,29 @@
-# Six One For Design — website
+# sixonefor designs: scarlet & gray homepage
 
-Static site (no build step): `index.html`, `styles.css`, `script.js`, `favicon.svg`.
+A game-day themed redesign of the sixonefor.design homepage. It's a drop-in
+replacement for the homepage in the existing Vercel project.
 
-## Deploy to Vercel
-1. Vercel → Add New → Project → import this repo.
-2. Set **Root Directory** to `sixonefor`.
-3. Framework preset: **Other**. Leave build command and output directory empty.
-4. Deploy, then add `sixonefor.design` under Settings → Domains.
+## Files
+| File | Goes to (in the live Vercel project) |
+|---|---|
+| `index.html` | replaces `/index.html` |
+| `css/buckeye.css` | new file at `/css/buckeye.css` |
+| `js/buckeye.js` | new file at `/js/buckeye.js` |
 
-Or drag the `sixonefor` folder into https://vercel.com/new.
+It relies on these files that are **already** in the live project, unchanged:
+- `/js/form.js` and `/api/request` (the free mock request form)
+- `/brand/horizontal-dark.png`, `/brand/mark-dark.png` (logos)
+- `/favicon.ico`, `/icon-192.png`, `/icon-512.png`, `/apple-touch-icon.png`, `/og.png`
+- `/terms`, `/privacy`
 
-## Things to swap in
-- Project names on the ticket cards (`#tickets`) are samples.
-- Stats on the scoreboard (`data-count` attributes).
-- Contact email: `hello@sixonefor.design` (in `index.html` and `script.js`).
+The old `/css/site.css`, `/js/nav.js` and `/js/stats.js` are no longer used by
+the homepage. They can stay if `/terms` and `/privacy` use them.
+
+## Deploy
+1. Copy the three files above into the project that serves sixonefor.design.
+2. Push (or `vercel --prod`). Vercel redeploys automatically.
+
+## Content
+All copy, prices, Stripe links, stats and sources match the current live site.
+No work examples are shown, per the existing note that only approved client
+work should appear.

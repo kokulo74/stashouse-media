@@ -14,7 +14,8 @@
       const s = document.createElement('span');
       s.className = 'char';
       s.style.setProperty('--i', ci++);
-      s.textContent = ch;
+      s.textContent = ch === ' ' ? ' ' : ch;
+      if (ch === ' ') s.classList.add('char--space');
       s.setAttribute('aria-hidden', 'true');
       el.appendChild(s);
     });
@@ -177,24 +178,28 @@
       counterIO.unobserve(e.target);
       const el = e.target;
       const end = +el.dataset.count;
-      const pad = Math.max(String(end).length, 2);
+      const dec = (el.dataset.count.split('.')[1] || '').length;
+      const suf = el.dataset.suffix || '';
       const dur = reduce ? 0 : 1800;
       const t0 = performance.now();
       const step = (t) => {
         const k = dur ? Math.min((t - t0) / dur, 1) : 1;
         const eased = 1 - Math.pow(1 - k, 4);
-        el.textContent = String(Math.round(end * eased)).padStart(pad, '0');
+        el.textContent = (end * eased).toFixed(dec) + suf;
         if (k < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     });
   }, { threshold: 0.5 });
-  $$('[data-count]').forEach(el => counterIO.observe(el));
+  $$('[data-count]').forEach(el => {
+    if (!reduce) el.textContent = (0).toFixed((el.dataset.count.split('.')[1] || '').length) + (el.dataset.suffix || '');
+    counterIO.observe(el);
+  });
 
   const clock = $('#clock');
-  let secs = 15 * 60;
+  let secs = 24 * 60;
   setInterval(() => {
-    secs = secs <= 0 ? 15 * 60 : secs - 1;
+    secs = secs <= 0 ? 24 * 60 : secs - 1;
     clock.textContent = `${String((secs / 60) | 0).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
   }, 1000);
 
@@ -312,15 +317,6 @@
       $$('button', ohio).forEach(x => x.classList.remove('is-lit'));
       step = 0;
     }
-  });
-
-  /* ---------- Contact form → mailto ---------- */
-  $('#contactForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const subject = `New project: ${f.get('type')} — ${f.get('name')}`;
-    const body = `${f.get('msg') || ''}\n\n— ${f.get('name')} (${f.get('email')})`;
-    window.location.href = `mailto:hello@sixonefor.design?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 
   $('#year').textContent = new Date().getFullYear();
