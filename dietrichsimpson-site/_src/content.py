@@ -280,3 +280,70 @@ OFFERINGS = [
 ]
 
 TOPICS = ["Marketing Leadership", "Communications", "Web Development", "Consulting", "Brand Campaigns"]
+
+
+# ---------------------------------------------------------------- retro broadcast look
+# Label color per tape (no purple) and the small stat sticker on each tape.
+# Sticker text is taken from each project's copy in the document.
+TAPE = {
+    "driving-the-american-dream": ("#38e1ff", "1,202 owners surveyed"),
+    "rock-city-church": ("#ffd400", "5 campuses"),
+    "christmas-tv-toys-for-tots": ("#ff3d8b", "NBC4 · ABC 6 · FOX 28"),
+    "year-15-social-and-communications": ("#3ff0a1", "22,280,000 impressions"),
+    "what-happens-when-i-die": ("#ff7a1a", "11,000+ in person"),
+    "year-15-annual-report": ("#ff4d3d", ""),
+    "stashouse-originals": ("#ff3d8b", ""),
+    "sixonefor-designs": ("#38e1ff", "Mock in 24 hrs"),
+    "provision-conference": ("#ffd400", "300 → 1,000+"),
+    "faith-life-now-tv": ("#3ff0a1", "24/7 streaming"),
+    "faith-life-connect": ("#ff4d3d", "Free on the App Store"),
+    "genesis-hospital-web-development": ("#ff7a1a", "4 years"),
+}
+
+# LIVE news crawl under the hero (figures from the document)
+CRAWL = [
+    "<b>22,280,000</b> impressions in Year 15",
+    "Provision Conference <b>300 → 1,000+</b>",
+    "<b>465,000+</b> views on the John Burke interviews",
+    "Christmas TV on <b>NBC4 · ABC 6 · FOX 28</b>",
+    "<b>938,150</b> engagements",
+    "Built <b>Faith Life Now TV</b> and <b>Faith Life Connect</b>",
+    "Ford × Manta · <b>October 2015</b>",
+    "Available for <b>select consulting projects</b>",
+]
+
+# "Flip the channel" TV on the home page. Channel numbers: 02 Ford spot, 06 ABC 6, 28 FOX 28,
+# 26 / 25 for the 2026 / 2025 conference videos, 24 for FLN TV's 24/7 stream.
+CHANNELS = [
+    dict(ch="02", call="FORD × MANTA", bg="#0b2a52", kicker="Campaign spot · October 2015",
+         title="Driving the American Dream",
+         sub="Campaign spot featuring La Patisserie, one of the three award recipients.",
+         ticker="1,202 SMALL BUSINESS OWNERS SURVEYED ✦ $5,000 VAN-UPFIT AWARDS ✦ TWO IN COLUMBUS ✦ ",
+         watch="https://vimeopro.com/levitate/transportation/video/145676366", vimeo=True,
+         slug="driving-the-american-dream"),
+    dict(ch="06", call="ABC 6", bg="#3a0b22", kicker="Broadcast interview · December 2023",
+         title="Toys for Tots & Christmas Eve",
+         sub="An ABC 6 Toys for Tots and Christmas Eve interview in December 2023.",
+         ticker="ROCK CITY CHURCH PARTNERS WITH ABC 6 FOR TOYS FOR TOTS ✦ ",
+         watch=ABC6, slug="christmas-tv-toys-for-tots"),
+    dict(ch="28", call="FOX 28", bg="#2b1a05", kicker="Good Day Extra · November 2024",
+         title="Christmas outreach & Toys for Tots",
+         sub="An ABC 6 / FOX 28 Good Day Extra interview in November 2024 on Christmas outreach and Toys for Tots.",
+         ticker="ROCK CITY CHURCH GEARS UP FOR CHRISTMAS ✦ TOY DRIVE AND OUTREACH EVENTS IN COLUMBUS ✦ ",
+         watch=FOX28, slug="christmas-tv-toys-for-tots"),
+    dict(ch="26", call="PROVISION", bg="#0f2347", kicker="Conference videos · 2026",
+         title="Provision Conference 2026",
+         sub="Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio.",
+         ticker="ATTENDANCE GREW FROM 300 TO OVER 1,000 ✦ SOLD OUT IN A WEEK IN 2023 ✦ ",
+         watch="https://go.watchfln.com/products/provision-conference-2026", slug="provision-conference"),
+    dict(ch="25", call="PROVISION", bg="#123a3a", kicker="Conference videos · 2025",
+         title="Provision Conference 2025",
+         sub="Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio.",
+         ticker="FAITH LIFE CHURCH ✦ FAITH LIFE NOW ✦ NEW ALBANY, OHIO ✦ ",
+         watch="https://go.watchfln.com/products/provision-conference-2025", slug="provision-conference"),
+    dict(ch="24", call="FLN TV", bg="#0d3b22", kicker="Streaming platform",
+         title="Faith Life Now TV",
+         sub="Stream FLN TV wherever you are—24/7. Watch free, with no monthly fee, on multiple devices.",
+         ticker="IPHONE ✦ APPLE TV ✦ ANDROID ✦ ANDROID TV ✦ ROKU ✦ NO TELEVISION PROVIDER REQUIRED ✦ ",
+         watch="https://go.watchfln.com", slug="faith-life-now-tv"),
+]

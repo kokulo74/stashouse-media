@@ -1,6 +1,6 @@
 # dietrichsimpson.com
 
-A static portfolio site for Dietrich Simpson, built for Vercel with clean URLs. It has no framework and no build step on Vercel: the folder is the site.
+A static portfolio site for Dietrich Simpson in a retro broadcast/VHS style (CRT hero, LIVE news crawl, a TV you flip channels on, VHS tapes for projects), built for Vercel with clean URLs. It has no framework and no build step on Vercel: the folder is the site.
 
 ## Deploy
 
@@ -32,7 +32,7 @@ cd dietrichsimpson-site
 python3 _src/build.py
 ```
 
-The script rewrites every `.html` page, `sitemap.xml` and `assets/img/contours.svg`. Styles live in `assets/css/site.css` and behavior in `assets/js/site.js`. Neither is generated.
+The script rewrites every `.html` page and `sitemap.xml`. Tape colors, the LIVE crawl lines and the TV channels are at the bottom of `content.py`. Styles live in `assets/css/site.css` and behavior in `assets/js/site.js`. Neither is generated.
 
 ## Project images
 

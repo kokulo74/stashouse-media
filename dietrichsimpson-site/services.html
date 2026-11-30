@@ -13,19 +13,20 @@
 <meta property="og:url" content="https://dietrichsimpson.com/services">
 <meta property="og:image" content="https://dietrichsimpson.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#0c0d14">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/inter-tight-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script defer src="/assets/js/site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="contours" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="roll" aria-hidden="true"></div>
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a class="brand" href="/">Dietrich Simpson</a>
+    <a class="logo" href="/"><span class="rec" aria-hidden="true"></span>Dietrich Simpson</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i><i></i></button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="/work">Work</a>
@@ -38,45 +39,39 @@
 <main id="main">
 
 <section class="sec page-intro">
-  <span class="watermark" aria-hidden="true">SERVICES</span>
+  <span class="water" aria-hidden="true">SERVICES</span>
   <div class="wrap">
+    <div class="osd" aria-hidden="true"><span class="osd__play">PLAY  SP</span><span>PROGRAM GUIDE</span><span data-timecode>00:00:00:00</span></div>
     <span class="pill">Services</span>
-    <h1 class="h1">How I <span class="rule" aria-hidden="true"></span><span class="sr">—</span> <span class="outline">Help</span><span class="dot">.</span></h1>
+    <h1 class="h1">How I <span class="o">—</span> <span class="y">Help.</span></h1>
     <p class="lede">Available for select consulting projects. Brand and campaign strategy, website build or rebuild, and communications systems.</p>
-    <a class="btn btn--ghost" href="#quiz">Not sure? Take the quiz →</a>
+    <p class="intro-btn"><a class="btn btn--ghost" href="#quiz">Not sure? Take the quiz →</a></p>
   </div>
 </section>
 <section class="sec sec--flush">
-  <div class="wrap offers"><article class="offer" id="brand">
-  <span class="offer__n">01</span>
-  <div class="offer__main">
-    <h2 class="offer__h">Brand &amp; campaign strategy</h2>
-    <p class="offer__p">For organizations that need a clear message and a plan to get it in front of the right people. I plan the campaign, write the through-line, and line up the channels and media around it.</p>
-  </div>
+  <div class="wrap offers"><article class="offer" id="brand" style="--c:#ffd400">
+  <div class="offer__slot"><b>01</b></div>
+  <div class="offer__what"><h2>Brand &amp; campaign strategy</h2><p>For organizations that need a clear message and a plan to get it in front of the right people. I plan the campaign, write the through-line, and line up the channels and media around it.</p></div>
   <ul class="offer__list"><li>Campaign planning and messaging across email, SMS, social, web, and app</li><li>Brand campaigns with broadcast and radio partners, including NBC and ABC affiliates, iHeartMedia, Radio One, and Salem Media Group</li><li>Media targeting, rates, and measurement</li><li>Aligning leadership, creative partners, and vendors around campaign priorities</li></ul>
-</article><article class="offer" id="web">
-  <span class="offer__n">02</span>
-  <div class="offer__main">
-    <h2 class="offer__h">Website build/rebuild</h2>
-    <p class="offer__p">For teams that need a site that is clear, maintained, and works on desktop and mobile. I can build a new one or rebuild what you have.</p>
-  </div>
+</article><article class="offer" id="web" style="--c:#38e1ff">
+  <div class="offer__slot"><b>02</b></div>
+  <div class="offer__what"><h2>Website build/rebuild</h2><p>For teams that need a site that is clear, maintained, and works on desktop and mobile. I can build a new one or rebuild what you have.</p></div>
   <ul class="offer__list"><li>Website development, maintenance, and content updates</li><li>Navigation and usability on desktop and mobile</li><li>WordPress and Elementor</li></ul>
-</article><article class="offer" id="systems">
-  <span class="offer__n">03</span>
-  <div class="offer__main">
-    <h2 class="offer__h">Communications systems</h2>
-    <p class="offer__p">For organizations that need email, SMS, web, and app messaging to run as one system. I help put the tools in order and keep the voice consistent.</p>
-  </div>
+</article><article class="offer" id="systems" style="--c:#ff3d8b">
+  <div class="offer__slot"><b>03</b></div>
+  <div class="offer__what"><h2>Communications systems</h2><p>For organizations that need email, SMS, web, and app messaging to run as one system. I help put the tools in order and keep the voice consistent.</p></div>
   <ul class="offer__list"><li>Email and SMS programs</li><li>Coordinating web, app, and messaging so the voice stays consistent</li><li>Experience with Mailchimp, Clearstream, Rock RMS, Subsplash, Statusbrew, Google Analytics, Wrike, and Microsoft 365</li></ul>
 </article></div>
 </section>
 <section class="sec" id="quiz">
   <div class="wrap">
-    <div class="quiz" data-quiz>
-      <div class="quiz__head">
-        <p class="eyebrow">Quick quiz</p>
-        <h2 class="h2 h2--sm">Which service fits you?</h2>
-        <p class="lede">Three quick questions.</p>
+    <div class="quiz">
+      <div>
+        <p class="eyebrow eyebrow--pink">Quick quiz</p>
+        <h2 class="quiz__h">Which service fits you?</h2>
+        <p class="quiz__sub">Three quick questions.</p>
+        <div class="quiz__bar" aria-hidden="true"><i data-quiz-bar></i></div>
+        <p class="quiz__step" data-quiz-step>Question 1 of 3</p>
       </div>
       <div class="quiz__body" data-quiz-body aria-live="polite">
         <noscript><p>The quiz needs JavaScript. You can <a class="link" href="/contact">get in touch</a> directly instead.</p></noscript>
@@ -85,26 +80,32 @@
   </div>
 </section>
 <section class="cta">
-  <div class="wrap cta__in">
-    <div>
-      <p class="eyebrow">Start a project</p>
-      <h2 class="cta__h">Let’s talk<span class="dot">.</span></h2>
-      <p class="cta__p">Send a short note about the project or the question you want to work through.</p>
-    </div>
-    <div class="cta__btns">
-      <a class="btn" href="/contact">Get in touch →</a>
-      <a class="btn btn--ghost" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="wrap">
+    <div class="cta__box">
+      <div>
+        <p class="eyebrow">Start a project</p>
+        <h2 class="cta__h">Let’s talk<span class="y">.</span></h2>
+        <p class="cta__p">Send a short note about the project or the question you want to work through.</p>
+      </div>
+      <div class="cta__btns">
+        <a class="btn" href="/contact">Get in touch →</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </div>
 </section>
 
 </main>
+<div class="signoff" aria-hidden="true">
+  <div class="signoff__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="signoff__msg"><span>Thanks for watching</span></div>
+</div>
 <footer class="ftr">
   <div class="wrap ftr__in">
     <p>© <span data-year>2026</span> Dietrich Simpson · Columbus, OH</p>
     <nav aria-label="Footer">
       <a href="/work">Work</a><a href="/services">Services</a><a href="/contact">Contact</a>
-      <a href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </nav>
   </div>
 </footer>

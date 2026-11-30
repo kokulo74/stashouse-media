@@ -13,19 +13,20 @@
 <meta property="og:url" content="https://dietrichsimpson.com/">
 <meta property="og:image" content="https://dietrichsimpson.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#0c0d14">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/inter-tight-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script defer src="/assets/js/site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="contours" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="roll" aria-hidden="true"></div>
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a class="brand" href="/">Dietrich Simpson</a>
+    <a class="logo" href="/"><span class="rec" aria-hidden="true"></span>Dietrich Simpson</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i><i></i></button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="/work">Work</a>
@@ -39,134 +40,216 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="hero__hi">Hello, I’m Dietrich Simpson</p>
+    <div class="osd" aria-hidden="true"><span class="osd__play">PLAY  SP</span><span>CH 03 · COLUMBUS, OH</span><span data-timecode>00:00:00:00</span></div>
+    <p class="hero__hi">Hello, I’m <b>Dietrich Simpson</b></p>
     <h1 class="hero__h" aria-label="Marketing Director.">
-      <span class="hero__l1"><span>Marketing</span><picture><source srcset="/assets/img/headshot.webp" type="image/webp"><img class="badge" src="/assets/img/headshot.jpg" alt="" width="1200" height="1200" decoding="async"></picture></span>
-      <span class="hero__l2"><span class="outline">Director</span><span class="dot">.</span></span>
+      <span class="hero__l1">Marketing <span class="portrait"><picture><source srcset="/assets/img/headshot.webp" type="image/webp"><img src="/assets/img/headshot.jpg" alt="" width="1200" height="1200" decoding="async"></picture></span></span>
+      <span class="hero__l2">Director<span class="hero__dot">.</span></span>
     </h1>
     <div class="hero__foot">
-      <p class="hero__p">I lead marketing and communications for Rock City Church, across five campuses and a wider media audience. Based in Columbus, Ohio.</p>
-      <a class="orb" href="/contact"><span class="orb__ring" aria-hidden="true"></span><span class="orb__txt"><span class="arr" aria-hidden="true">↗</span> Let’s Talk</span></a>
+      <p class="hero__p">I lead marketing and communications for <em>Rock City Church</em>, across five campuses and a wider media audience. Based in Columbus, Ohio.</p>
+      <a class="orb" href="/contact" aria-label="Let’s Talk">
+        <svg viewBox="0 0 148 148" aria-hidden="true"><defs><path id="orb-path" d="M74,74 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+          <text><textPath href="#orb-path">LET’S TALK ✦ LET’S TALK ✦ LET’S TALK ✦ </textPath></text></svg>
+        <span class="orb__core" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="sec about" id="about">
+<div class="crawl" aria-label="Highlights">
+  <div class="crawl__tag"><span class="rec" aria-hidden="true"></span>LIVE</div>
+  <div class="crawl__win"><div class="crawl__track"><span class="crawl__item"><b>22,280,000</b> impressions in Year 15</span><span class="crawl__item">Provision Conference <b>300 → 1,000+</b></span><span class="crawl__item"><b>465,000+</b> views on the John Burke interviews</span><span class="crawl__item">Christmas TV on <b>NBC4 · ABC 6 · FOX 28</b></span><span class="crawl__item"><b>938,150</b> engagements</span><span class="crawl__item">Built <b>Faith Life Now TV</b> and <b>Faith Life Connect</b></span><span class="crawl__item">Ford × Manta · <b>October 2015</b></span><span class="crawl__item">Available for <b>select consulting projects</b></span><span aria-hidden="true" class="crawl__dup"><span class="crawl__item"><b>22,280,000</b> impressions in Year 15</span><span class="crawl__item">Provision Conference <b>300 → 1,000+</b></span><span class="crawl__item"><b>465,000+</b> views on the John Burke interviews</span><span class="crawl__item">Christmas TV on <b>NBC4 · ABC 6 · FOX 28</b></span><span class="crawl__item"><b>938,150</b> engagements</span><span class="crawl__item">Built <b>Faith Life Now TV</b> and <b>Faith Life Connect</b></span><span class="crawl__item">Ford × Manta · <b>October 2015</b></span><span class="crawl__item">Available for <b>select consulting projects</b></span></span></div></div>
+</div>
+
+<section class="sec" id="about">
+  <span class="water" aria-hidden="true">ABOUT</span>
   <div class="wrap">
-    <div class="about__grid">
-      <div class="about__img">
+    <div class="about">
+      <div class="about__frame">
         <picture><source srcset="/assets/img/headshot-dark.webp" type="image/webp"><img src="/assets/img/headshot-dark.jpg" alt="Dietrich Simpson" width="1200" height="1200" loading="lazy" decoding="async"></picture>
-        <a class="orb orb--sm" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener"><span class="orb__ring" aria-hidden="true"></span><span class="orb__txt"><span class="arr" aria-hidden="true">↗</span> LinkedIn</span></a>
+        <a class="sticker" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">↗<br>LinkedIn</a>
       </div>
-      <div class="about__txt">
+      <div>
         <span class="pill">About Me</span>
         <p class="about__p">I’m <b>Dietrich Simpson</b> — a <b>Director of Marketing &amp; Communications</b> leading <b>multi-campus campaigns</b>, <b>broadcast media</b>, and <b>custom web products</b> out of <b>Columbus, Ohio</b>.</p>
       </div>
     </div>
     <div class="stats"><a class="stat" href="/work/provision-conference">
+  <span class="stat__go" aria-hidden="true">↗</span>
   <span class="stat__lbl">Provision Conference</span>
   <span class="stat__val" data-count="300→1K+">300→1K+</span>
   <span class="stat__note">Sold out in 1 week, 2023</span>
-  <span class="arr" aria-hidden="true">↗</span>
 </a><a class="stat" href="/work/year-15-social-and-communications">
+  <span class="stat__go" aria-hidden="true">↗</span>
   <span class="stat__lbl">Year 15 Impressions</span>
   <span class="stat__val" data-count="22.2M+">22.2M+</span>
   <span class="stat__note">Social &amp; communications</span>
-  <span class="arr" aria-hidden="true">↗</span>
 </a><a class="stat" href="/work/what-happens-when-i-die">
+  <span class="stat__go" aria-hidden="true">↗</span>
   <span class="stat__lbl">Series In-Person Reach</span>
   <span class="stat__val" data-count="11K+">11K+</span>
   <span class="stat__note">“What Happens When I Die”</span>
-  <span class="arr" aria-hidden="true">↗</span>
 </a></div>
   </div>
 </section>
 
+<section class="sec sec--flush" id="on-air">
+  <div class="wrap">
+    <span class="pill">On the Air</span>
+    <h2 class="h2">Flip <span class="o">the</span> <span class="y">channel.</span></h2>
+    <p class="lede">Campaign spots, broadcast segments, and the streaming platform I built. Pick a channel from the guide or turn the dial.</p>
+    <div class="tvzone">
+      <div class="tv">
+        <div class="screen" data-screen>
+          <div class="screen__host" data-chan-host>
+            <div class="chan" style="--bg:#0b2a52">
+              <span class="chan__call">FORD × MANTA</span><span class="chan__num">CH 02</span>
+              <div class="chan__kicker">Campaign spot · October 2015</div>
+              <div class="chan__ttl">Driving the American Dream</div>
+              <div class="chan__sub">Campaign spot featuring La Patisserie, one of the three award recipients.</div>
+              <div class="chan__acts"><a class="btn" href="https://vimeopro.com/levitate/transportation/video/145676366" target="_blank" rel="noopener">▶ Watch now ↗</a><a class="btn btn--ghost" href="/work/driving-the-american-dream">Case study</a></div>
+            </div>
+          </div>
+          <canvas class="screen__static" width="160" height="120" data-static aria-hidden="true"></canvas>
+          <span class="screen__glass" aria-hidden="true"></span>
+        </div>
+        <div class="knobs">
+          <span class="knobs__brand">DS · CHANNEL SELECT</span>
+          <div class="knobs__dial">
+            <button type="button" data-ch-step="-1" aria-label="Previous channel">−</button>
+            <button type="button" data-ch-step="1" aria-label="Next channel">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="guide">
+        <h3 class="guide__h">TV Guide · Tonight</h3>
+        <ol><li><button type="button" data-ch="0" aria-pressed="true">
+  <span class="guide__ch">02</span><span><span class="guide__t">Driving the American Dream</span><span class="guide__s">FORD × MANTA · Campaign spot · October 2015</span></span></button></li><li><button type="button" data-ch="1" aria-pressed="false">
+  <span class="guide__ch">06</span><span><span class="guide__t">Toys for Tots &amp; Christmas Eve</span><span class="guide__s">ABC 6 · Broadcast interview · December 2023</span></span></button></li><li><button type="button" data-ch="2" aria-pressed="false">
+  <span class="guide__ch">28</span><span><span class="guide__t">Christmas outreach &amp; Toys for Tots</span><span class="guide__s">FOX 28 · Good Day Extra · November 2024</span></span></button></li><li><button type="button" data-ch="3" aria-pressed="false">
+  <span class="guide__ch">26</span><span><span class="guide__t">Provision Conference 2026</span><span class="guide__s">PROVISION · Conference videos · 2026</span></span></button></li><li><button type="button" data-ch="4" aria-pressed="false">
+  <span class="guide__ch">25</span><span><span class="guide__t">Provision Conference 2025</span><span class="guide__s">PROVISION · Conference videos · 2025</span></span></button></li><li><button type="button" data-ch="5" aria-pressed="false">
+  <span class="guide__ch">24</span><span><span class="guide__t">Faith Life Now TV</span><span class="guide__s">FLN TV · Streaming platform</span></span></button></li></ol>
+      </div>
+    </div>
+    <script type="application/json" id="channels">[{"ch": "02", "call": "FORD × MANTA", "bg": "#0b2a52", "kicker": "Campaign spot · October 2015", "title": "Driving the American Dream", "sub": "Campaign spot featuring La Patisserie, one of the three award recipients.", "ticker": "1,202 SMALL BUSINESS OWNERS SURVEYED ✦ $5,000 VAN-UPFIT AWARDS ✦ TWO IN COLUMBUS ✦ ", "watch": "https://vimeopro.com/levitate/transportation/video/145676366", "vimeo": true, "slug": "driving-the-american-dream"}, {"ch": "06", "call": "ABC 6", "bg": "#3a0b22", "kicker": "Broadcast interview · December 2023", "title": "Toys for Tots & Christmas Eve", "sub": "An ABC 6 Toys for Tots and Christmas Eve interview in December 2023.", "ticker": "ROCK CITY CHURCH PARTNERS WITH ABC 6 FOR TOYS FOR TOTS ✦ ", "watch": "https://abc6onyourside.com/features/toys-for-tots/rock-city-church-partners-with-abc-6-for-toys-for-tots", "slug": "christmas-tv-toys-for-tots"}, {"ch": "28", "call": "FOX 28", "bg": "#2b1a05", "kicker": "Good Day Extra · November 2024", "title": "Christmas outreach & Toys for Tots", "sub": "An ABC 6 / FOX 28 Good Day Extra interview in November 2024 on Christmas outreach and Toys for Tots.", "ticker": "ROCK CITY CHURCH GEARS UP FOR CHRISTMAS ✦ TOY DRIVE AND OUTREACH EVENTS IN COLUMBUS ✦ ", "watch": "https://myfox28columbus.com/features/good-day-extra/rock-city-church-gears-up-for-christmas-with-toy-drive-and-outreach-events-in-columbus", "slug": "christmas-tv-toys-for-tots"}, {"ch": "26", "call": "PROVISION", "bg": "#0f2347", "kicker": "Conference videos · 2026", "title": "Provision Conference 2026", "sub": "Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio.", "ticker": "ATTENDANCE GREW FROM 300 TO OVER 1,000 ✦ SOLD OUT IN A WEEK IN 2023 ✦ ", "watch": "https://go.watchfln.com/products/provision-conference-2026", "slug": "provision-conference"}, {"ch": "25", "call": "PROVISION", "bg": "#123a3a", "kicker": "Conference videos · 2025", "title": "Provision Conference 2025", "sub": "Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio.", "ticker": "FAITH LIFE CHURCH ✦ FAITH LIFE NOW ✦ NEW ALBANY, OHIO ✦ ", "watch": "https://go.watchfln.com/products/provision-conference-2025", "slug": "provision-conference"}, {"ch": "24", "call": "FLN TV", "bg": "#0d3b22", "kicker": "Streaming platform", "title": "Faith Life Now TV", "sub": "Stream FLN TV wherever you are—24/7. Watch free, with no monthly fee, on multiple devices.", "ticker": "IPHONE ✦ APPLE TV ✦ ANDROID ✦ ANDROID TV ✦ ROKU ✦ NO TELEVISION PROVIDER REQUIRED ✦ ", "watch": "https://go.watchfln.com", "slug": "faith-life-now-tv"}]</script>
+  </div>
+</section>
+
 <section class="sec" id="selected-works">
-  <span class="watermark" aria-hidden="true">WORK</span>
+  <span class="water" aria-hidden="true">WORK</span>
   <div class="wrap">
     <span class="pill">Portfolio</span>
-    <h2 class="h2">Selected <span class="outline">Works</span></h2>
-    <div class="rows"><article class="row">
-  <span class="row__n">01.</span>
-  <div class="row__txt">
-    <p class="row__cat">• Brand Campaigns</p>
-    <h3 class="row__h"><a href="/work/driving-the-american-dream">Ford × Manta — Driving the American Dream</a></h3>
-    <p class="row__p">I ran this October 2015 campaign for Ford Transit and Transit Connect commercial work vans, in partnership with Manta Media.</p>
-    <ul class="tags"><li>Ford</li><li>Manta Media</li><li>October 2015</li></ul>
-    <a class="row__link" href="/work/driving-the-american-dream"><span class="arr" aria-hidden="true">↗</span> View Details</a>
-  </div>
-  <a class="row__media" href="/work/driving-the-american-dream" tabindex="-1" aria-hidden="true"><div class="cover cover--img "><picture><source srcset="/assets/img/work-driving-the-american-dream.webp" type="image/webp"><img src="/assets/img/work-driving-the-american-dream.jpg" alt="Still from the Driving the American Dream campaign spot featuring La Patisserie" loading="lazy" decoding="async"></picture></div></a>
-</article><article class="row">
-  <span class="row__n">02.</span>
-  <div class="row__txt">
-    <p class="row__cat">• Conference Marketing</p>
-    <h3 class="row__h"><a href="/work/provision-conference">Provision Conference</a></h3>
-    <p class="row__p">I oversaw marketing for Provision Conference, Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio, for the last three years. Attendance grew from 300 to over 1,000, selling out in a week in 2023.</p>
-    <ul class="tags"><li>Faith Life Church</li><li>Faith Life Now</li><li>300 → 1,000+</li></ul>
-    <a class="row__link" href="/work/provision-conference"><span class="arr" aria-hidden="true">↗</span> View Details</a>
-  </div>
-  <a class="row__media" href="/work/provision-conference" tabindex="-1" aria-hidden="true"><div class="cover cover--img "><picture><source srcset="/assets/img/work-provision-conference.webp" type="image/webp"><img src="/assets/img/work-provision-conference.jpg" alt="The Provision Conference website at provisionconference.com" loading="lazy" decoding="async"></picture></div></a>
-</article><article class="row">
-  <span class="row__n">03.</span>
-  <div class="row__txt">
-    <p class="row__cat">• Marketing, Communications &amp; Broadcast</p>
-    <h3 class="row__h"><a href="/work/rock-city-church">Rock City Church</a></h3>
-    <p class="row__p">Marketing, communications, and digital/web leadership for Rock City Church, including the live site at rockcitychurch.tv. I ran the church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the Toys for Tots partnership with ABC 6 / FOX 28.</p>
-    <ul class="tags"><li>Website</li><li>Broadcast</li><li>Toys for Tots</li></ul>
-    <a class="row__link" href="/work/rock-city-church"><span class="arr" aria-hidden="true">↗</span> View Details</a>
-  </div>
-  <a class="row__media" href="/work/rock-city-church" tabindex="-1" aria-hidden="true"><div class="cover cover--img "><picture><source srcset="/assets/img/work-rock-city-church.webp" type="image/webp"><img src="/assets/img/work-rock-city-church.jpg" alt="The Rock City Church website at rockcitychurch.tv" loading="lazy" decoding="async"></picture></div></a>
-</article></div>
+    <h2 class="h2">Selected <span class="o">Works</span></h2>
+    <p class="lede">Campaigns, sites, and communications systems. Here is the work I can show. Pull a tape off the shelf to play the full case study.</p>
+    <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="marketing" aria-pressed="false">Marketing</button><button type="button" data-filter="communications" aria-pressed="false">Communications</button><button type="button" data-filter="web" aria-pressed="false">Web</button><button type="button" data-filter="brand" aria-pressed="false">Brand campaigns</button></div>
+    <div class="shelf" data-cards><a class="tape" href="/work/driving-the-american-dream" data-filters="marketing brand" data-drawer style="--c:#38e1ff">
+  <span class="tape__chip">1,202 owners surveyed</span>
+  <span class="tape__label"><span class="tape__no"><span>T-01</span><span>SP ▶</span></span>
+  <span class="tape__t">Ford × Manta — Driving the American Dream</span><span class="tape__tag">Brand campaigns · October 2015</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a><a class="tape" href="/work/rock-city-church" data-filters="marketing communications web" data-drawer data-drawer-lede="Marketing, communications, and digital/web leadership for Rock City Church, including the live site at rockcitychurch.tv. I ran the church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the Toys for Tots partnership with ABC 6 / FOX 28." style="--c:#ffd400">
+  <span class="tape__chip">5 campuses</span>
+  <span class="tape__label"><span class="tape__no"><span>T-02</span><span>SP ▶</span></span>
+  <span class="tape__t">Rock City Church</span><span class="tape__tag">Website · Marketing, Communications &amp; Broadcast</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a><a class="tape" href="/work/christmas-tv-toys-for-tots" data-filters="marketing communications brand" data-drawer style="--c:#ff3d8b">
+  <span class="tape__chip">NBC4 · ABC 6 · FOX 28</span>
+  <span class="tape__label"><span class="tape__no"><span>T-03</span><span>SP ▶</span></span>
+  <span class="tape__t">Christmas TV &amp; Toys for Tots</span><span class="tape__tag">Broadcast &amp; community campaigns · Rock City Church</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a><a class="tape" href="/work/year-15-social-and-communications" data-filters="marketing communications" data-drawer style="--c:#3ff0a1">
+  <span class="tape__chip">22,280,000 impressions</span>
+  <span class="tape__label"><span class="tape__no"><span>T-04</span><span>SP ▶</span></span>
+  <span class="tape__t">Year 15 social and communications</span><span class="tape__tag">Marketing &amp; Communications · 2025–2026</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a><a class="tape" href="/work/what-happens-when-i-die" data-filters="marketing brand" data-drawer style="--c:#ff7a1a">
+  <span class="tape__chip">11,000+ in person</span>
+  <span class="tape__label"><span class="tape__no"><span>T-05</span><span>SP ▶</span></span>
+  <span class="tape__t">“What Happens When I Die” series</span><span class="tape__tag">Brand campaigns · 2025</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a><a class="tape" href="/work/year-15-annual-report" data-filters="communications" data-drawer style="--c:#ff4d3d">
+  
+  <span class="tape__label"><span class="tape__no"><span>T-06</span><span>SP ▶</span></span>
+  <span class="tape__t">Year 15 Annual Report</span><span class="tape__tag">Communications · 2026</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a><a class="tape" href="/work/stashouse-originals" data-filters="brand web" data-drawer style="--c:#ff3d8b">
+  
+  <span class="tape__label"><span class="tape__no"><span>T-07</span><span>SP ▶</span></span>
+  <span class="tape__t">Stashouse Originals</span><span class="tape__tag">Brand &amp; ecommerce</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a><a class="tape" href="/work/sixonefor-designs" data-filters="web" data-drawer style="--c:#38e1ff">
+  <span class="tape__chip">Mock in 24 hrs</span>
+  <span class="tape__label"><span class="tape__no"><span>T-08</span><span>SP ▶</span></span>
+  <span class="tape__t">sixonefor designs</span><span class="tape__tag">Web · Pataskala &amp; Columbus</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a><a class="tape" href="/work/provision-conference" data-filters="marketing communications brand" data-drawer data-drawer-lede="I oversaw marketing for Provision Conference, Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio, for the last three years." style="--c:#ffd400">
+  <span class="tape__chip">300 → 1,000+</span>
+  <span class="tape__label"><span class="tape__no"><span>T-09</span><span>SP ▶</span></span>
+  <span class="tape__t">Provision Conference</span><span class="tape__tag">Conference marketing · Faith Life Church / Faith Life Now</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a><a class="tape" href="/work/faith-life-now-tv" data-filters="web" data-drawer style="--c:#3ff0a1">
+  <span class="tape__chip">24/7 streaming</span>
+  <span class="tape__label"><span class="tape__no"><span>T-10</span><span>SP ▶</span></span>
+  <span class="tape__t">Faith Life Now TV</span><span class="tape__tag">Streaming platform</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a><a class="tape" href="/work/faith-life-connect" data-filters="web" data-drawer style="--c:#ff4d3d">
+  <span class="tape__chip">Free on the App Store</span>
+  <span class="tape__label"><span class="tape__no"><span>T-11</span><span>SP ▶</span></span>
+  <span class="tape__t">Faith Life Connect</span><span class="tape__tag">iOS app</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a><a class="tape" href="/work/genesis-hospital-web-development" data-filters="web marketing" data-drawer style="--c:#ff7a1a">
+  <span class="tape__chip">4 years</span>
+  <span class="tape__label"><span class="tape__no"><span>T-12</span><span>SP ▶</span></span>
+  <span class="tape__t">Genesis HealthCare System</span><span class="tape__tag">Website &amp; Marketing · 2015–2019</span></span>
+  <span class="tape__reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>
+</a></div>
+    <p class="empty" data-empty hidden>Nothing in this category here yet. <a class="link" href="/work">See all work.</a></p>
     <p class="more"><a class="link" href="/work">See all work →</a></p>
   </div>
 </section>
 
-<section class="sec sec--tight" id="brands">
-  <span class="watermark" aria-hidden="true">BRANDS</span>
+<section class="sec sec--flush" id="brands">
   <div class="wrap">
     <span class="pill">Brands</span>
-    <h2 class="h2">Trusted By <span class="outline">Brands</span></h2>
+    <h2 class="h2">Trusted <span class="o">By</span> Brands</h2>
   </div>
-  <div class="strip">
-    <ul class="strip__track" aria-label="Brands"><li>NBC</li><li>ABC</li><li>iHeart</li><li>Yext</li><li>Ford</li><li>Manta</li><li>Bank of America</li></ul>
-    <ul class="strip__track" aria-hidden="true"><li>NBC</li><li>ABC</li><li>iHeart</li><li>Yext</li><li>Ford</li><li>Manta</li><li>Bank of America</li></ul>
+  <div class="brands">
+    <ul class="brands__track" aria-label="Brands"><li>NBC</li><li>ABC</li><li>iHeart</li><li>Yext</li><li>Ford</li><li>Manta</li><li>Bank of America</li></ul>
+    <ul class="brands__track" aria-hidden="true"><li>NBC</li><li>ABC</li><li>iHeart</li><li>Yext</li><li>Ford</li><li>Manta</li><li>Bank of America</li></ul>
   </div>
 </section>
 
 <section class="sec" id="services">
-  <span class="watermark" aria-hidden="true">SERVICES</span>
+  <span class="water" aria-hidden="true">SERVICES</span>
   <div class="wrap">
     <span class="pill">Services</span>
-    <h2 class="h2">How I <span class="rule" aria-hidden="true"></span><span class="sr">—</span> <span class="outline">Help</span><span class="dot">.</span></h2>
-    <ul class="svcs"><li class="svc">
-  <span class="svc__n">01.</span>
-  <h3 class="svc__h">Marketing Leadership</h3>
-  <p class="svc__p">For organizations that need a clear message and a plan to get it in front of the right people. I plan the campaign, write the through-line, and line up the channels and media around it — including broadcast and radio partners.</p>
-</li><li class="svc">
-  <span class="svc__n">02.</span>
-  <h3 class="svc__h">Communications Systems</h3>
-  <p class="svc__p">For organizations that need email, SMS, web, and app messaging to run as one system. I help put the tools in order and keep the voice consistent.</p>
-</li><li class="svc">
-  <span class="svc__n">03.</span>
-  <h3 class="svc__h">Web Development</h3>
-  <p class="svc__p">For teams that need a site that is clear, maintained, and works on desktop and mobile. I can build a new one or rebuild what you have, including WordPress and Elementor.</p>
-</li><li class="svc">
-  <span class="svc__n">04.</span>
-  <h3 class="svc__h">Consulting</h3>
-  <p class="svc__p">Available for select consulting projects in brand and campaign strategy, website build or rebuild, and communications systems.</p>
+    <h2 class="h2">How I <span class="o">—</span> <span class="y">Help.</span></h2>
+    <ul class="prog"><li class="show" style="--c:#ffd400">
+  <span class="show__slot"><b>01</b></span>
+  <div class="show__what"><h3>Marketing Leadership</h3><p>For organizations that need a clear message and a plan to get it in front of the right people. I plan the campaign, write the through-line, and line up the channels and media around it — including broadcast and radio partners.</p></div>
+</li><li class="show" style="--c:#ff3d8b">
+  <span class="show__slot"><b>02</b></span>
+  <div class="show__what"><h3>Communications Systems</h3><p>For organizations that need email, SMS, web, and app messaging to run as one system. I help put the tools in order and keep the voice consistent.</p></div>
+</li><li class="show" style="--c:#38e1ff">
+  <span class="show__slot"><b>03</b></span>
+  <div class="show__what"><h3>Web Development</h3><p>For teams that need a site that is clear, maintained, and works on desktop and mobile. I can build a new one or rebuild what you have, including WordPress and Elementor.</p></div>
+</li><li class="show" style="--c:#3ff0a1">
+  <span class="show__slot"><b>04</b></span>
+  <div class="show__what"><h3>Consulting</h3><p>Available for select consulting projects in brand and campaign strategy, website build or rebuild, and communications systems.</p></div>
 </li></ul>
     <p class="more"><a class="link" href="/services">Services and quick quiz →</a></p>
   </div>
 </section>
 
-<section class="sec contact-sec" id="contact">
+<section class="sec sec--flush" id="contact">
   <div class="wrap contact">
     <div class="contact__side">
       <span class="pill">Get in Touch</span>
-      <h2 class="h2">Let’s Make an <span class="rule" aria-hidden="true"></span><span class="sr">—</span> <span class="outline">Impact</span></h2>
+      <h2 class="h2">Let’s Make an <span class="o">—</span> <span class="y">Impact</span></h2>
       <p class="contact__p">Based in Columbus, Ohio. Available for select consulting projects.</p>
-      <a class="btn btn--ghost" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">↗ LinkedIn</a>
     </div>
     <form class="form" data-contact-form data-endpoint="" novalidate>
   <div class="form__grid">
@@ -181,20 +264,28 @@
     <div class="chips__row"><label class="chip"><input type="checkbox" name="topics" value="Marketing Leadership"><span>Marketing Leadership</span></label><label class="chip"><input type="checkbox" name="topics" value="Communications"><span>Communications</span></label><label class="chip"><input type="checkbox" name="topics" value="Web Development"><span>Web Development</span></label><label class="chip"><input type="checkbox" name="topics" value="Consulting"><span>Consulting</span></label><label class="chip"><input type="checkbox" name="topics" value="Brand Campaigns"><span>Brand Campaigns</span></label></div>
   </fieldset>
   <div class="form__foot">
-    <button class="btn" type="submit">Let’s Talk</button>
+    <button class="btn" type="submit">Let’s Talk ↗</button>
     <p class="form__status" role="status" aria-live="polite" data-form-status></p>
   </div>
 </form>
   </div>
 </section>
+<dialog class="drawer" data-drawer-dialog aria-label="Case study preview">
+  <div class="drawer__bar"><span class="eyebrow">▶ Now playing</span><button class="drawer__x" type="button" data-drawer-close aria-label="Close preview">✕</button></div>
+  <div class="drawer__body" data-drawer-body></div>
+</dialog>
 
 </main>
+<div class="signoff" aria-hidden="true">
+  <div class="signoff__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="signoff__msg"><span>Thanks for watching</span></div>
+</div>
 <footer class="ftr">
   <div class="wrap ftr__in">
     <p>© <span data-year>2026</span> Dietrich Simpson · Columbus, OH</p>
     <nav aria-label="Footer">
       <a href="/work">Work</a><a href="/services">Services</a><a href="/contact">Contact</a>
-      <a href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </nav>
   </div>
 </footer>

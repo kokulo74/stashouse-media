@@ -13,19 +13,20 @@
 <meta property="og:url" content="https://dietrichsimpson.com/work">
 <meta property="og:image" content="https://dietrichsimpson.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#0c0d14">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/inter-tight-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script defer src="/assets/js/site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="contours" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="roll" aria-hidden="true"></div>
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a class="brand" href="/">Dietrich Simpson</a>
+    <a class="logo" href="/"><span class="rec" aria-hidden="true"></span>Dietrich Simpson</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i><i></i></button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="/work" aria-current="page">Work</a>
@@ -38,157 +39,158 @@
 <main id="main">
 
 <section class="sec page-intro">
-  <span class="watermark" aria-hidden="true">WORK</span>
+  <span class="water" aria-hidden="true">WORK</span>
   <div class="wrap">
+    <div class="osd" aria-hidden="true"><span class="osd__play">PLAY  SP</span><span>TAPE LIBRARY · 12 TITLES</span><span data-timecode>00:00:00:00</span></div>
     <span class="pill">Portfolio</span>
-    <h1 class="h1">Selected <span class="outline">Works</span></h1>
+    <h1 class="h1">Selected <span class="o">Works</span></h1>
     <p class="lede">Campaigns, sites, and communications systems. Here is the work I can show.</p>
     <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="marketing" aria-pressed="false">Marketing</button><button type="button" data-filter="communications" aria-pressed="false">Communications</button><button type="button" data-filter="web" aria-pressed="false">Web</button><button type="button" data-filter="brand" aria-pressed="false">Brand campaigns</button></div>
   </div>
 </section>
 <section class="sec sec--flush">
   <div class="wrap">
-    <div class="cards" data-cards><article class="card" data-filters="marketing brand">
-  <a class="card__media" href="/work/driving-the-american-dream" data-drawer tabindex="-1" aria-hidden="true">
-    <div class="cover cover--img "><picture><source srcset="/assets/img/work-driving-the-american-dream.webp" type="image/webp"><img src="/assets/img/work-driving-the-american-dream.jpg" alt="Still from the Driving the American Dream campaign spot featuring La Patisserie" loading="lazy" decoding="async"></picture></div>
-    <span class="card__over"><span>View case study →</span></span>
+    <div class="case-grid" data-cards><article class="case-card" data-filters="marketing brand" style="--c:#38e1ff">
+  <a class="case-card__art" href="/work/driving-the-american-dream" data-drawer tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#38e1ff"><picture><source srcset="/assets/img/work-driving-the-american-dream.webp" type="image/webp"><img src="/assets/img/work-driving-the-american-dream.jpg" alt="Still from the Driving the American Dream campaign spot featuring La Patisserie" loading="lazy" decoding="async"></picture><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">01</span> Brand campaigns · October 2015</p>
-    <h2 class="card__h"><a href="/work/driving-the-american-dream" data-drawer>Ford × Manta — Driving the American Dream</a></h2>
-    <p class="card__p">I ran this October 2015 campaign for Ford Transit and Transit Connect commercial work vans, in partnership with Manta Media. The campaign paired a survey of 1,202 small business owners with $5,000 van-upfit awards for three small business owners, including two in Columbus.</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-01</span><span>Brand campaigns · October 2015</span></p>
+    <h2 class="case-card__h"><a href="/work/driving-the-american-dream" data-drawer>Ford × Manta — Driving the American Dream</a></h2>
+    <p class="case-card__p">I ran this October 2015 campaign for Ford Transit and Transit Connect commercial work vans, in partnership with Manta Media. The campaign paired a survey of 1,202 small business owners with $5,000 van-upfit awards for three small business owners, including two in Columbus.</p>
     
     <a class="link" href="/work/driving-the-american-dream" data-drawer>Read the case study →</a>
   </div>
-</article><article class="card" data-filters="marketing communications web">
-  <a class="card__media" href="/work/rock-city-church" data-drawer data-drawer-lede="Marketing, communications, and digital/web leadership for Rock City Church, including the live site at rockcitychurch.tv. I ran the church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the Toys for Tots partnership with ABC 6 / FOX 28." tabindex="-1" aria-hidden="true">
-    <div class="cover cover--img "><picture><source srcset="/assets/img/work-rock-city-church.webp" type="image/webp"><img src="/assets/img/work-rock-city-church.jpg" alt="The Rock City Church website at rockcitychurch.tv" loading="lazy" decoding="async"></picture></div>
-    <span class="card__over"><span>View case study →</span></span>
+</article><article class="case-card" data-filters="marketing communications web" style="--c:#ffd400">
+  <a class="case-card__art" href="/work/rock-city-church" data-drawer data-drawer-lede="Marketing, communications, and digital/web leadership for Rock City Church, including the live site at rockcitychurch.tv. I ran the church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the Toys for Tots partnership with ABC 6 / FOX 28." tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#ffd400"><picture><source srcset="/assets/img/work-rock-city-church.webp" type="image/webp"><img src="/assets/img/work-rock-city-church.jpg" alt="The Rock City Church website at rockcitychurch.tv" loading="lazy" decoding="async"></picture><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">02</span> Website · Marketing, Communications &amp; Broadcast</p>
-    <h2 class="card__h"><a href="/work/rock-city-church" data-drawer data-drawer-lede="Marketing, communications, and digital/web leadership for Rock City Church, including the live site at rockcitychurch.tv. I ran the church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the Toys for Tots partnership with ABC 6 / FOX 28.">Rock City Church</a></h2>
-    <p class="card__p">Marketing, communications, and digital/web leadership for Rock City Church, including the live site at rockcitychurch.tv. I ran the church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the Toys for Tots partnership with ABC 6 / FOX 28.</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-02</span><span>Website · Marketing, Communications &amp; Broadcast</span></p>
+    <h2 class="case-card__h"><a href="/work/rock-city-church" data-drawer data-drawer-lede="Marketing, communications, and digital/web leadership for Rock City Church, including the live site at rockcitychurch.tv. I ran the church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the Toys for Tots partnership with ABC 6 / FOX 28.">Rock City Church</a></h2>
+    <p class="case-card__p">Marketing, communications, and digital/web leadership for Rock City Church, including the live site at rockcitychurch.tv. I ran the church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the Toys for Tots partnership with ABC 6 / FOX 28.</p>
     
     <a class="link" href="/work/rock-city-church" data-drawer data-drawer-lede="Marketing, communications, and digital/web leadership for Rock City Church, including the live site at rockcitychurch.tv. I ran the church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the Toys for Tots partnership with ABC 6 / FOX 28.">Read the case study →</a>
   </div>
-</article><article class="card" data-filters="marketing communications brand">
-  <a class="card__media" href="/work/christmas-tv-toys-for-tots" data-drawer tabindex="-1" aria-hidden="true">
-    <div class="cover cover--img "><picture><source srcset="/assets/img/work-christmas-tv-toys-for-tots.webp" type="image/webp"><img src="/assets/img/work-christmas-tv-toys-for-tots.jpg" alt="Studio interview from the December 2023 ABC 6 Toys for Tots and Christmas Eve segment" loading="lazy" decoding="async"></picture></div>
-    <span class="card__over"><span>View case study →</span></span>
+</article><article class="case-card" data-filters="marketing communications brand" style="--c:#ff3d8b">
+  <a class="case-card__art" href="/work/christmas-tv-toys-for-tots" data-drawer tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#ff3d8b"><picture><source srcset="/assets/img/work-christmas-tv-toys-for-tots.webp" type="image/webp"><img src="/assets/img/work-christmas-tv-toys-for-tots.jpg" alt="Studio interview from the December 2023 ABC 6 Toys for Tots and Christmas Eve segment" loading="lazy" decoding="async"></picture><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">03</span> Broadcast &amp; community campaigns · Rock City Church</p>
-    <h2 class="card__h"><a href="/work/christmas-tv-toys-for-tots" data-drawer>Christmas TV &amp; Toys for Tots</a></h2>
-    <p class="card__p">I ran Rock City Church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the church’s Toys for Tots partnership with ABC 6 / FOX 28.</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-03</span><span>Broadcast &amp; community campaigns · Rock City Church</span></p>
+    <h2 class="case-card__h"><a href="/work/christmas-tv-toys-for-tots" data-drawer>Christmas TV &amp; Toys for Tots</a></h2>
+    <p class="case-card__p">I ran Rock City Church’s Christmas TV commercials and broadcast interviews on NBC4 and ABC 6, including the church’s Toys for Tots partnership with ABC 6 / FOX 28.</p>
     
     <a class="link" href="/work/christmas-tv-toys-for-tots" data-drawer>Read the case study →</a>
   </div>
-</article><article class="card" data-filters="marketing communications">
-  <a class="card__media" href="/work/year-15-social-and-communications" data-drawer tabindex="-1" aria-hidden="true">
-    <div class="cover cover--type " role="img" aria-label="Year 15 social and communications"><span class="cover__top">Marketing &amp; Communications</span><span class="cover__title">Year 15 social and communications</span><span class="cover__bottom">2025–2026</span></div>
-    <span class="card__over"><span class="card__stat">22,280,000 impressions</span><span>View case study →</span></span>
+</article><article class="case-card" data-filters="marketing communications" style="--c:#3ff0a1">
+  <a class="case-card__art" href="/work/year-15-social-and-communications" data-drawer tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#3ff0a1"><div class="card-art" role="img" aria-label="Year 15 social and communications"><span class="card-art__top">Marketing &amp; Communications</span><span class="card-art__title">Year 15 social and communications</span><span class="card-art__bottom">2025–2026</span></div><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span class="case-card__stat">22,280,000 impressions</span><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">04</span> Marketing &amp; Communications · 2025–2026</p>
-    <h2 class="card__h"><a href="/work/year-15-social-and-communications" data-drawer>Year 15 social and communications</a></h2>
-    <p class="card__p">Led marketing and communications across five campuses, plus online, television, and prison ministry audiences. Directed messaging across email, SMS, social, web, and app.</p>
-    <p class="card__result">22,280,000 impressions, 938,150 engagements, 30,710 in follower growth, and 1,830 posts in Year 15 (Sep 2025–Aug 2026).</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-04</span><span>Marketing &amp; Communications · 2025–2026</span></p>
+    <h2 class="case-card__h"><a href="/work/year-15-social-and-communications" data-drawer>Year 15 social and communications</a></h2>
+    <p class="case-card__p">Led marketing and communications across five campuses, plus online, television, and prison ministry audiences. Directed messaging across email, SMS, social, web, and app.</p>
+    <p class="case-card__result">22,280,000 impressions, 938,150 engagements, 30,710 in follower growth, and 1,830 posts in Year 15 (Sep 2025–Aug 2026).</p>
     <a class="link" href="/work/year-15-social-and-communications" data-drawer>Read the case study →</a>
   </div>
-</article><article class="card" data-filters="marketing brand">
-  <a class="card__media" href="/work/what-happens-when-i-die" data-drawer tabindex="-1" aria-hidden="true">
-    <div class="cover cover--type " role="img" aria-label="“What Happens When I Die” series"><span class="cover__top">Brand campaigns</span><span class="cover__title">“What Happens When I Die” series</span><span class="cover__bottom">2025</span></div>
-    <span class="card__over"><span class="card__stat">More than 11,000 people in person</span><span>View case study →</span></span>
+</article><article class="case-card" data-filters="marketing brand" style="--c:#ff7a1a">
+  <a class="case-card__art" href="/work/what-happens-when-i-die" data-drawer tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#ff7a1a"><div class="card-art" role="img" aria-label="“What Happens When I Die” series"><span class="card-art__top">Brand campaigns</span><span class="card-art__title">“What Happens When I Die” series</span><span class="card-art__bottom">2025</span></div><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span class="case-card__stat">More than 11,000 people in person</span><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">05</span> Brand campaigns · 2025</p>
-    <h2 class="card__h"><a href="/work/what-happens-when-i-die" data-drawer>“What Happens When I Die” series</a></h2>
-    <p class="card__p">Directed campaign communications for the series, including interview videos with Pastor John Burke.</p>
-    <p class="card__result">More than 11,000 people in person over two consecutive Sundays. The John Burke interview videos received more than 465,000 views, the most-viewed videos the church has posted.</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-05</span><span>Brand campaigns · 2025</span></p>
+    <h2 class="case-card__h"><a href="/work/what-happens-when-i-die" data-drawer>“What Happens When I Die” series</a></h2>
+    <p class="case-card__p">Directed campaign communications for the series, including interview videos with Pastor John Burke.</p>
+    <p class="case-card__result">More than 11,000 people in person over two consecutive Sundays. The John Burke interview videos received more than 465,000 views, the most-viewed videos the church has posted.</p>
     <a class="link" href="/work/what-happens-when-i-die" data-drawer>Read the case study →</a>
   </div>
-</article><article class="card" data-filters="communications">
-  <a class="card__media" href="/work/year-15-annual-report" data-drawer tabindex="-1" aria-hidden="true">
-    <div class="cover cover--type " role="img" aria-label="Year 15 Annual Report"><span class="cover__top">Communications</span><span class="cover__title">Year 15 Annual Report</span><span class="cover__bottom">2026</span></div>
-    <span class="card__over"><span>View case study →</span></span>
+</article><article class="case-card" data-filters="communications" style="--c:#ff4d3d">
+  <a class="case-card__art" href="/work/year-15-annual-report" data-drawer tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#ff4d3d"><div class="card-art" role="img" aria-label="Year 15 Annual Report"><span class="card-art__top">Communications</span><span class="card-art__title">Year 15 Annual Report</span><span class="card-art__bottom">2026</span></div><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">06</span> Communications · 2026</p>
-    <h2 class="card__h"><a href="/work/year-15-annual-report" data-drawer>Year 15 Annual Report</a></h2>
-    <p class="card__p">Oversaw production of Rock City Church’s Year 15 Annual Report, covering a year of five-campus communications.</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-06</span><span>Communications · 2026</span></p>
+    <h2 class="case-card__h"><a href="/work/year-15-annual-report" data-drawer>Year 15 Annual Report</a></h2>
+    <p class="case-card__p">Oversaw production of Rock City Church’s Year 15 Annual Report, covering a year of five-campus communications.</p>
     
     <a class="link" href="/work/year-15-annual-report" data-drawer>Read the case study →</a>
   </div>
-</article><article class="card" data-filters="brand web">
-  <a class="card__media" href="/work/stashouse-originals" data-drawer tabindex="-1" aria-hidden="true">
-    <div class="cover cover--img "><picture><source srcset="/assets/img/work-stashouse-originals.webp" type="image/webp"><img src="/assets/img/work-stashouse-originals.jpg" alt="The Stashouse Originals online store at stashouse.clothing" loading="lazy" decoding="async"></picture></div>
-    <span class="card__over"><span>View case study →</span></span>
+</article><article class="case-card" data-filters="brand web" style="--c:#ff3d8b">
+  <a class="case-card__art" href="/work/stashouse-originals" data-drawer tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#ff3d8b"><picture><source srcset="/assets/img/work-stashouse-originals.webp" type="image/webp"><img src="/assets/img/work-stashouse-originals.jpg" alt="The Stashouse Originals online store at stashouse.clothing" loading="lazy" decoding="async"></picture><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">07</span> Brand &amp; ecommerce</p>
-    <h2 class="card__h"><a href="/work/stashouse-originals" data-drawer>Stashouse Originals</a></h2>
-    <p class="card__p">My throwback and retro apparel brand and ecommerce storefront. Vintage-inspired tribute tees and hoodies for the music, sports, and moments we grew up on, from Columbus, Ohio.</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-07</span><span>Brand &amp; ecommerce</span></p>
+    <h2 class="case-card__h"><a href="/work/stashouse-originals" data-drawer>Stashouse Originals</a></h2>
+    <p class="case-card__p">My throwback and retro apparel brand and ecommerce storefront. Vintage-inspired tribute tees and hoodies for the music, sports, and moments we grew up on, from Columbus, Ohio.</p>
     
     <a class="link" href="/work/stashouse-originals" data-drawer>Read the case study →</a>
   </div>
-</article><article class="card" data-filters="web">
-  <a class="card__media" href="/work/sixonefor-designs" data-drawer tabindex="-1" aria-hidden="true">
-    <div class="cover cover--img "><picture><source srcset="/assets/img/work-sixonefor-designs.webp" type="image/webp"><img src="/assets/img/work-sixonefor-designs.jpg" alt="The sixonefor designs website at sixonefor.design" loading="lazy" decoding="async"></picture></div>
-    <span class="card__over"><span>View case study →</span></span>
+</article><article class="case-card" data-filters="web" style="--c:#38e1ff">
+  <a class="case-card__art" href="/work/sixonefor-designs" data-drawer tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#38e1ff"><picture><source srcset="/assets/img/work-sixonefor-designs.webp" type="image/webp"><img src="/assets/img/work-sixonefor-designs.jpg" alt="The sixonefor designs website at sixonefor.design" loading="lazy" decoding="async"></picture><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">08</span> Web · Pataskala &amp; Columbus</p>
-    <h2 class="card__h"><a href="/work/sixonefor-designs" data-drawer>sixonefor designs</a></h2>
-    <p class="card__p">My web development studio, building custom websites for local businesses around Pataskala and Columbus.</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-08</span><span>Web · Pataskala &amp; Columbus</span></p>
+    <h2 class="case-card__h"><a href="/work/sixonefor-designs" data-drawer>sixonefor designs</a></h2>
+    <p class="case-card__p">My web development studio, building custom websites for local businesses around Pataskala and Columbus.</p>
     
     <a class="link" href="/work/sixonefor-designs" data-drawer>Read the case study →</a>
   </div>
-</article><article class="card" data-filters="marketing communications brand">
-  <a class="card__media" href="/work/provision-conference" data-drawer data-drawer-lede="I oversaw marketing for Provision Conference, Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio, for the last three years." tabindex="-1" aria-hidden="true">
-    <div class="cover cover--img "><picture><source srcset="/assets/img/work-provision-conference.webp" type="image/webp"><img src="/assets/img/work-provision-conference.jpg" alt="The Provision Conference website at provisionconference.com" loading="lazy" decoding="async"></picture></div>
-    <span class="card__over"><span class="card__stat">300 → 1,000+</span><span>View case study →</span></span>
+</article><article class="case-card" data-filters="marketing communications brand" style="--c:#ffd400">
+  <a class="case-card__art" href="/work/provision-conference" data-drawer data-drawer-lede="I oversaw marketing for Provision Conference, Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio, for the last three years." tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#ffd400"><picture><source srcset="/assets/img/work-provision-conference.webp" type="image/webp"><img src="/assets/img/work-provision-conference.jpg" alt="The Provision Conference website at provisionconference.com" loading="lazy" decoding="async"></picture><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span class="case-card__stat">300 → 1,000+</span><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">09</span> Conference marketing · Faith Life Church / Faith Life Now</p>
-    <h2 class="card__h"><a href="/work/provision-conference" data-drawer data-drawer-lede="I oversaw marketing for Provision Conference, Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio, for the last three years.">Provision Conference</a></h2>
-    <p class="card__p">I oversaw marketing for Provision Conference, Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio, for the last three years.</p>
-    <p class="card__result">Grew attendance from 300 to over 1,000, selling out in a week in 2023.</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-09</span><span>Conference marketing · Faith Life Church / Faith Life Now</span></p>
+    <h2 class="case-card__h"><a href="/work/provision-conference" data-drawer data-drawer-lede="I oversaw marketing for Provision Conference, Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio, for the last three years.">Provision Conference</a></h2>
+    <p class="case-card__p">I oversaw marketing for Provision Conference, Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio, for the last three years.</p>
+    <p class="case-card__result">Grew attendance from 300 to over 1,000, selling out in a week in 2023.</p>
     <a class="link" href="/work/provision-conference" data-drawer data-drawer-lede="I oversaw marketing for Provision Conference, Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio, for the last three years.">Read the case study →</a>
   </div>
-</article><article class="card" data-filters="web">
-  <a class="card__media" href="/work/faith-life-now-tv" data-drawer tabindex="-1" aria-hidden="true">
-    <div class="cover cover--img "><picture><source srcset="/assets/img/work-faith-life-now-tv.webp" type="image/webp"><img src="/assets/img/work-faith-life-now-tv.jpg" alt="The Faith Life Now TV website at go.watchfln.com" loading="lazy" decoding="async"></picture></div>
-    <span class="card__over"><span>View case study →</span></span>
+</article><article class="case-card" data-filters="web" style="--c:#3ff0a1">
+  <a class="case-card__art" href="/work/faith-life-now-tv" data-drawer tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#3ff0a1"><picture><source srcset="/assets/img/work-faith-life-now-tv.webp" type="image/webp"><img src="/assets/img/work-faith-life-now-tv.jpg" alt="The Faith Life Now TV website at go.watchfln.com" loading="lazy" decoding="async"></picture><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">10</span> Streaming platform</p>
-    <h2 class="card__h"><a href="/work/faith-life-now-tv" data-drawer>Faith Life Now TV</a></h2>
-    <p class="card__p">I built Faith Life Now TV and lead direction. Stream FLN TV wherever you are—24/7. Watch free, with no monthly fee, on multiple devices.</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-10</span><span>Streaming platform</span></p>
+    <h2 class="case-card__h"><a href="/work/faith-life-now-tv" data-drawer>Faith Life Now TV</a></h2>
+    <p class="case-card__p">I built Faith Life Now TV and lead direction. Stream FLN TV wherever you are—24/7. Watch free, with no monthly fee, on multiple devices.</p>
     
     <a class="link" href="/work/faith-life-now-tv" data-drawer>Read the case study →</a>
   </div>
-</article><article class="card" data-filters="web">
-  <a class="card__media" href="/work/faith-life-connect" data-drawer tabindex="-1" aria-hidden="true">
-    <div class="cover cover--img "><picture><source srcset="/assets/img/work-faith-life-connect.webp" type="image/webp"><img src="/assets/img/work-faith-life-connect.jpg" alt="Faith Life Connect iOS app icon and official App Store screenshots" loading="lazy" decoding="async"></picture></div>
-    <span class="card__over"><span>View case study →</span></span>
+</article><article class="case-card" data-filters="web" style="--c:#ff4d3d">
+  <a class="case-card__art" href="/work/faith-life-connect" data-drawer tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#ff4d3d"><picture><source srcset="/assets/img/work-faith-life-connect.webp" type="image/webp"><img src="/assets/img/work-faith-life-connect.jpg" alt="Faith Life Connect iOS app icon and official App Store screenshots" loading="lazy" decoding="async"></picture><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">11</span> iOS app</p>
-    <h2 class="card__h"><a href="/work/faith-life-connect" data-drawer>Faith Life Connect</a></h2>
-    <p class="card__p">I built Faith Life Connect, a free iOS app for spiritual growth, connection, and faith-based resources. Connect. Learn. Transform.</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-11</span><span>iOS app</span></p>
+    <h2 class="case-card__h"><a href="/work/faith-life-connect" data-drawer>Faith Life Connect</a></h2>
+    <p class="case-card__p">I built Faith Life Connect, a free iOS app for spiritual growth, connection, and faith-based resources. Connect. Learn. Transform.</p>
     
     <a class="link" href="/work/faith-life-connect" data-drawer>Read the case study →</a>
   </div>
-</article><article class="card" data-filters="web marketing">
-  <a class="card__media" href="/work/genesis-hospital-web-development" data-drawer tabindex="-1" aria-hidden="true">
-    <div class="cover cover--img "><picture><source srcset="/assets/img/work-genesis-healthcare.webp" type="image/webp"><img src="/assets/img/work-genesis-healthcare.jpg" alt="The Genesis HealthCare System website at genesishcs.org" loading="lazy" decoding="async"></picture></div>
-    <span class="card__over"><span>View case study →</span></span>
+</article><article class="case-card" data-filters="web marketing" style="--c:#ff7a1a">
+  <a class="case-card__art" href="/work/genesis-hospital-web-development" data-drawer tabindex="-1" aria-hidden="true">
+    <div class="crt" style="--c:#ff7a1a"><picture><source srcset="/assets/img/work-genesis-healthcare.webp" type="image/webp"><img src="/assets/img/work-genesis-healthcare.jpg" alt="The Genesis HealthCare System website at genesishcs.org" loading="lazy" decoding="async"></picture><span class="crt__glass" aria-hidden="true"></span></div>
+    <span class="case-card__over"><span>View case study →</span></span>
   </a>
-  <div class="card__txt">
-    <p class="card__tag"><span class="card__n">12</span> Website &amp; Marketing · 2015–2019</p>
-    <h2 class="card__h"><a href="/work/genesis-hospital-web-development" data-drawer>Genesis HealthCare System</a></h2>
-    <p class="card__p">Oversaw the website and marketing for Genesis HealthCare System for four years, and helped develop the plan and roll out Yext for all their locations.</p>
+  <div class="case-card__label">
+    <p class="case-card__no"><span>T-12</span><span>Website &amp; Marketing · 2015–2019</span></p>
+    <h2 class="case-card__h"><a href="/work/genesis-hospital-web-development" data-drawer>Genesis HealthCare System</a></h2>
+    <p class="case-card__p">Oversaw the website and marketing for Genesis HealthCare System for four years, and helped develop the plan and roll out Yext for all their locations.</p>
     
     <a class="link" href="/work/genesis-hospital-web-development" data-drawer>Read the case study →</a>
   </div>
@@ -197,30 +199,36 @@
   </div>
 </section>
 <dialog class="drawer" data-drawer-dialog aria-label="Case study preview">
-  <div class="drawer__bar"><span class="eyebrow">Case study</span><button class="drawer__x" type="button" data-drawer-close aria-label="Close preview">✕</button></div>
+  <div class="drawer__bar"><span class="eyebrow">▶ Now playing</span><button class="drawer__x" type="button" data-drawer-close aria-label="Close preview">✕</button></div>
   <div class="drawer__body" data-drawer-body></div>
 </dialog>
 <section class="cta">
-  <div class="wrap cta__in">
-    <div>
-      <p class="eyebrow">Start a conversation</p>
-      <h2 class="cta__h">Let’s talk<span class="dot">.</span></h2>
-      <p class="cta__p">If this looks like the kind of work you need, I am available for select consulting projects.</p>
-    </div>
-    <div class="cta__btns">
-      <a class="btn" href="/contact">Get in touch →</a>
-      <a class="btn btn--ghost" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="wrap">
+    <div class="cta__box">
+      <div>
+        <p class="eyebrow">Start a conversation</p>
+        <h2 class="cta__h">Let’s talk<span class="y">.</span></h2>
+        <p class="cta__p">If this looks like the kind of work you need, I am available for select consulting projects.</p>
+      </div>
+      <div class="cta__btns">
+        <a class="btn" href="/contact">Get in touch →</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </div>
 </section>
 
 </main>
+<div class="signoff" aria-hidden="true">
+  <div class="signoff__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="signoff__msg"><span>Thanks for watching</span></div>
+</div>
 <footer class="ftr">
   <div class="wrap ftr__in">
     <p>© <span data-year>2026</span> Dietrich Simpson · Columbus, OH</p>
     <nav aria-label="Footer">
       <a href="/work">Work</a><a href="/services">Services</a><a href="/contact">Contact</a>
-      <a href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/dietrich-simpson-317a29451/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </nav>
   </div>
 </footer>
