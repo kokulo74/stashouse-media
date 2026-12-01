@@ -77,6 +77,30 @@
     });
   }
 
+  // Mobile sticky CTA: show after the hero, hide over the request form
+  var cta = document.getElementById('mobile-cta');
+  var hero = document.getElementById('top');
+  var req = document.getElementById('request');
+  if (cta && hero && req && 'IntersectionObserver' in window) {
+    var heroOut = false, reqIn = false;
+    var sync = function () { cta.classList.toggle('is-on', heroOut && !reqIn); };
+    new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; sync(); }).observe(hero);
+    new IntersectionObserver(function (e) { reqIn = e[0].isIntersecting; sync(); }, { threshold: 0.05 }).observe(req);
+  }
+
+  // Form success: earn the first sticker
+  var success = document.getElementById('form-success');
+  var earned = document.getElementById('earned');
+  var card = document.getElementById('form-card');
+  if (success && earned && card && 'MutationObserver' in window) {
+    new MutationObserver(function () {
+      if (success.hidden) return;
+      earned.hidden = false;
+      card.classList.add('is-done');
+      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    }).observe(success, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();

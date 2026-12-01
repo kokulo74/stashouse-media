@@ -26,7 +26,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/buckeye.css">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
@@ -322,7 +324,11 @@
           </ul>
         </div>
 
-        <div class="form-card reveal">
+        <div class="form-card reveal" id="form-card">
+          <div class="earned" id="earned" hidden>
+            <svg class="earned__sticker" viewBox="0 0 200 200" aria-hidden="true"><use href="#sticker"/></svg>
+            <p class="earned__title">First sticker earned.</p>
+          </div>
           <p class="form-success" id="form-success" tabindex="-1" hidden>Thanks. I got your request and I'll get back to you by email.</p>
           <form id="request-form" action="/api/request" method="post" novalidate>
             <div class="hp" aria-hidden="true">
@@ -372,6 +378,8 @@
       </div>
     </section>
   </main>
+
+  <a class="mobile-cta" id="mobile-cta" href="#request">Request a free mock <span aria-hidden="true">→</span></a>
 
   <footer class="footer">
     <div class="wrap footer__row">
