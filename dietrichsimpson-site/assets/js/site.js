@@ -73,7 +73,9 @@
     };
     const render = i => {
       const c = CH[i];
-      host.innerHTML = `<div class="chan" style="--bg:${esc(c.bg)}">
+      const still = c.still && !c.embed
+        ? `<picture class="chan__still"><source srcset="/assets/img/${esc(c.still.replace(/\.jpg$/, ".webp"))}" type="image/webp"><img src="/assets/img/${esc(c.still)}" alt="${esc(c.still_alt || "")}"></picture>` : "";
+      host.innerHTML = `<div class="chan${still ? " chan--still" : ""}" style="--bg:${esc(c.bg)}">${still}
         <div class="chan__ticker" aria-hidden="true"><span>${esc(c.ticker.repeat(6))}</span></div>
         <span class="chan__call">${esc(c.call)}</span><span class="chan__num">CH ${esc(c.ch)}</span>
         <div class="chan__kicker">${esc(c.kicker)}</div>

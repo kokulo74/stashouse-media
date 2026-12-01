@@ -50,6 +50,8 @@ To make a channel play inside the TV:
 2. In `_src/content.py`, find that channel in `CHANNELS` and paste the link into `video=""`, e.g. `video="https://youtu.be/abc123"`.
 3. Run `python3 _src/build.py`. The build converts the link to a player URL and stops with a message if the link isn't YouTube or Vimeo.
 
+Without a video, a channel can show a still picture on the TV screen: set `still="<file in assets/img>"` and `still_alt="…"` for that channel. ABC 6, Provision 2026/2025 and FLN TV use stills now; FOX 28 has no picture from that segment, so it shows color bars.
+
 ## Wiring the contact form
 
 The form is complete on the front end: validation, topic pills, `?topic=` preselection from the quiz, and the status messages from the document. It doesn't send anything yet. Submitting shows: "The form isn't connected yet. Please reach out on LinkedIn for now."

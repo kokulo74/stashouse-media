@@ -317,7 +317,8 @@ CRAWL = [
 #   Any of these forms work: https://www.youtube.com/watch?v=ID, https://youtu.be/ID,
 #   https://vimeo.com/ID, https://vimeo.com/ID/HASH (unlisted), https://player.vimeo.com/video/ID
 # When video is empty, the button links out to `watch` in a new tab ("Watch on <source> ↗"),
-# because station and storefront pages can't be shown inside another website. Channel numbers: 02 Ford spot, 06 ABC 6, 28 FOX 28,
+# because station and storefront pages can't be shown inside another website.
+# still = optional image from assets/img shown on the TV screen while no video is set. Channel numbers: 02 Ford spot, 06 ABC 6, 28 FOX 28,
 # 26 / 25 for the 2026 / 2025 conference videos, 24 for FLN TV's 24/7 stream.
 CHANNELS = [
     dict(ch="02", call="FORD × MANTA", bg="#0b2a52", kicker="Campaign spot · October 2015",
@@ -331,7 +332,8 @@ CHANNELS = [
          title="Toys for Tots & Christmas Eve",
          sub="An ABC 6 Toys for Tots and Christmas Eve interview in December 2023.",
          ticker="ROCK CITY CHURCH PARTNERS WITH ABC 6 FOR TOYS FOR TOTS ✦ ",
-         watch=ABC6, source="ABC 6", video="", slug="christmas-tv-toys-for-tots"),
+         watch=ABC6, source="ABC 6", video="",
+         still="work-christmas-tv-toys-for-tots.jpg", still_alt="Studio interview from the December 2023 ABC 6 Toys for Tots and Christmas Eve segment", slug="christmas-tv-toys-for-tots"),
     dict(ch="28", call="FOX 28", bg="#2b1a05", kicker="Good Day Extra · November 2024",
          title="Christmas outreach & Toys for Tots",
          sub="An ABC 6 / FOX 28 Good Day Extra interview in November 2024 on Christmas outreach and Toys for Tots.",
@@ -341,15 +343,18 @@ CHANNELS = [
          title="Provision Conference 2026",
          sub="Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio.",
          ticker="ATTENDANCE GREW FROM 300 TO OVER 1,000 ✦ SOLD OUT IN A WEEK IN 2023 ✦ ",
-         watch="https://go.watchfln.com/products/provision-conference-2026", source="FLN TV", video="", slug="provision-conference"),
+         watch="https://go.watchfln.com/products/provision-conference-2026", source="FLN TV", video="",
+         still="work-provision-conference.jpg", still_alt="The Provision Conference website at provisionconference.com", slug="provision-conference"),
     dict(ch="25", call="PROVISION", bg="#123a3a", kicker="Conference videos · 2025",
          title="Provision Conference 2025",
          sub="Faith Life Church / Faith Life Now’s annual conference in New Albany, Ohio.",
          ticker="FAITH LIFE CHURCH ✦ FAITH LIFE NOW ✦ NEW ALBANY, OHIO ✦ ",
-         watch="https://go.watchfln.com/products/provision-conference-2025", source="FLN TV", video="", slug="provision-conference"),
+         watch="https://go.watchfln.com/products/provision-conference-2025", source="FLN TV", video="",
+         still="work-provision-conference.jpg", still_alt="The Provision Conference website at provisionconference.com", slug="provision-conference"),
     dict(ch="24", call="FLN TV", bg="#0d3b22", kicker="Streaming platform",
          title="Faith Life Now TV",
          sub="Stream FLN TV wherever you are—24/7. Watch free, with no monthly fee, on multiple devices.",
          ticker="IPHONE ✦ APPLE TV ✦ ANDROID ✦ ANDROID TV ✦ ROKU ✦ NO TELEVISION PROVIDER REQUIRED ✦ ",
-         watch="https://go.watchfln.com", source="FLN TV", video="", slug="faith-life-now-tv"),
+         watch="https://go.watchfln.com", source="FLN TV", video="",
+         still="work-faith-life-now-tv.jpg", still_alt="The Faith Life Now TV website at go.watchfln.com", slug="faith-life-now-tv"),
 ]
