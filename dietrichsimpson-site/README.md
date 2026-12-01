@@ -40,6 +40,16 @@ All nine project screenshots are in `assets/img/` as `work-<name>.jpg` with a ma
 
 To replace an image, overwrite both files with the same name and run `python3 _src/build.py`. If a project has no image file, the build falls back to a typographic cover made from its tag line.
 
+## Making a TV channel play inside the TV
+
+Only YouTube and Vimeo videos can play inside another website. The ABC 6 and FOX 28 pages and the Faith Life Now TV storefront can't be shown inside the TV, so those channels open in a new tab with a "Watch on ABC 6 ↗" button.
+
+To make a channel play inside the TV:
+
+1. Upload the clip to YouTube or Vimeo. Unlisted is fine; private is not. Make sure embedding is allowed: on Vimeo, Privacy → Embed → Anywhere; on YouTube, "Allow embedding" is on by default.
+2. In `_src/content.py`, find that channel in `CHANNELS` and paste the link into `video=""`, e.g. `video="https://youtu.be/abc123"`.
+3. Run `python3 _src/build.py`. The build converts the link to a player URL and stops with a message if the link isn't YouTube or Vimeo.
+
 ## Wiring the contact form
 
 The form is complete on the front end: validation, topic pills, `?topic=` preselection from the quiz, and the status messages from the document. It doesn't send anything yet. Submitting shows: "The form isn't connected yet. Please reach out on LinkedIn for now."

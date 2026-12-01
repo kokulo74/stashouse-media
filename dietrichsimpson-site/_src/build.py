@@ -40,6 +40,31 @@ def has_image(w):
     return bool(w.get("image")) and os.path.exists(os.path.join(ROOT, "assets", "img", w["image"]))
 
 
+def embed_url(link):
+    """Turn a YouTube or Vimeo link into its embeddable player URL ('' if not recognised)."""
+    from urllib.parse import urlparse, parse_qs
+    if not link:
+        return ""
+    u = urlparse(link.strip())
+    host = u.netloc.lower().removeprefix("www.").removeprefix("m.")
+    parts = [x for x in u.path.split("/") if x]
+    if host == "youtu.be" and parts:
+        return f"https://www.youtube-nocookie.com/embed/{parts[0]}"
+    if host.endswith("youtube.com") or host.endswith("youtube-nocookie.com"):
+        vid = parse_qs(u.query).get("v", [""])[0] or (parts[1] if len(parts) > 1 and parts[0] in ("embed", "shorts", "live") else "")
+        return f"https://www.youtube-nocookie.com/embed/{vid}" if vid else ""
+    if host.endswith("vimeo.com") or host == "vimeopro.com":
+        nums = [i for i, x in enumerate(parts) if x.isdigit()]
+        if not nums:
+            return ""
+        i = nums[-1]
+        h = parse_qs(u.query).get("h", [""])[0]
+        if not h and host == "vimeo.com" and i + 1 < len(parts) and parts[i + 1].isalnum():
+            h = parts[i + 1]  # unlisted link: vimeo.com/ID/HASH
+        return f"https://player.vimeo.com/video/{parts[i]}" + (f"?h={h}" if h else "")
+    return ""
+
+
 def color(w):
     return C.TAPE[w["slug"]][0]
 
@@ -236,7 +261,13 @@ def home():
   <span class="guide__ch">{c["ch"]}</span><span><span class="guide__t">{E(c["title"])}</span><span class="guide__s">{E(c["call"])} · {E(c["kicker"])}</span></span></button></li>"""
                     for i, c in enumerate(C.CHANNELS))
     first = C.CHANNELS[0]
-    channels_json = json.dumps(C.CHANNELS, ensure_ascii=False).replace("</", "<\\/")
+    chans = []
+    for c in C.CHANNELS:
+        e = embed_url(c.get("video", ""))
+        if c.get("video") and not e:
+            raise SystemExit(f"CH {c['ch']}: '{c['video']}' is not a YouTube or Vimeo link")
+        chans.append({**c, "embed": e})
+    channels_json = json.dumps(chans, ensure_ascii=False).replace("</", "<\\/")
     brands = "".join(f"<li>{E(b)}</li>" for b in C.BRANDS)
     services = "".join(f"""<li class="show" style="--c:{c}">
   <span class="show__slot"><b>{i:02d}</b></span>
@@ -299,7 +330,7 @@ def home():
               <div class="chan__kicker">{E(first["kicker"])}</div>
               <div class="chan__ttl">{E(first["title"])}</div>
               <div class="chan__sub">{E(first["sub"])}</div>
-              <div class="chan__acts">{ext(first["watch"], "▶ Watch now ↗", "btn")}<a class="btn btn--ghost" href="/work/{first["slug"]}">Case study</a></div>
+              <div class="chan__acts">{ext(first["watch"], "▶ Watch on " + E(first["source"]) + " ↗", "btn")}<a class="btn btn--ghost" href="/work/{first["slug"]}">Case study</a></div>
             </div>
           </div>
           <canvas class="screen__static" width="160" height="120" data-static aria-hidden="true"></canvas>

@@ -5,7 +5,6 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const LINKEDIN = "https://www.linkedin.com/in/dietrich-simpson-317a29451/";
-  const VIMEO = "https://player.vimeo.com/video/145676366";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   $$("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
@@ -81,13 +80,13 @@
         <div class="chan__ttl">${esc(c.title)}</div>
         <div class="chan__sub">${esc(c.sub)}</div>
         <div class="chan__acts">
-          ${c.vimeo ? `<button class="btn" type="button" data-play>▶ Play the spot</button>` : `<a class="btn" href="${esc(c.watch)}" target="_blank" rel="noopener">▶ Watch now ↗</a>`}
+          ${c.embed ? `<button class="btn" type="button" data-play>▶ Play</button>` : `<a class="btn" href="${esc(c.watch)}" target="_blank" rel="noopener">▶ Watch on ${esc(c.source)} ↗</a>`}
           <a class="btn btn--ghost" href="/work/${esc(c.slug)}">Case study</a>
         </div></div>`;
       const pb = $("[data-play]", host);
       if (pb) pb.addEventListener("click", () => {
         const f = document.createElement("iframe");
-        f.src = VIMEO + "?autoplay=1"; f.title = "Manta Ford - Patisserie - AmericanDream, a Driving the American Dream campaign spot";
+        f.src = c.embed + (c.embed.includes("?") ? "&" : "?") + "autoplay=1"; f.title = c.title;
         f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true;
         host.appendChild(f);
       });
