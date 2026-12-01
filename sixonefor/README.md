@@ -1,6 +1,8 @@
 # sixonefor designs: scarlet & gray homepage
 
-A game-day themed redesign of the sixonefor.design homepage. It's a drop-in
+A clean scarlet & gray redesign of the sixonefor.design homepage: real site
+content, one big intro (the 6-1-4 barcode builds and gets buckeye-leaf
+helmet stickers), varsity sleeve stripes and a vintage gray-crewneck stats band. It's a drop-in
 replacement for the homepage in the existing Vercel project.
 
 ## Files
@@ -12,7 +14,7 @@ replacement for the homepage in the existing Vercel project.
 
 It relies on these files that are **already** in the live project, unchanged:
 - `/js/form.js` and `/api/request` (the free mock request form)
-- `/brand/horizontal-dark.png`, `/brand/mark-dark.png` (logos)
+- `/brand/horizontal-light.png`, `/brand/horizontal-dark.png`, `/brand/mark-light.png` (logos)
 - `/favicon.ico`, `/icon-192.png`, `/icon-512.png`, `/apple-touch-icon.png`, `/og.png`
 - `/terms`, `/privacy`
 
